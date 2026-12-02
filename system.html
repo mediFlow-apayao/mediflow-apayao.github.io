@@ -107,7 +107,8 @@
     </div>
   </div>
 </div>
-<script>
+
+   <script>
   var step = 1;
   var data = { name: "", hist: "", doc: "", room: "", time: "", c: 0, l: 0, m: 0, r: 0 };
   var FREE_LIMIT = 5;
@@ -118,6 +119,7 @@
 
   function updatePlanBadge(count) {
     var badge = document.getElementById("planBadge");
+    if (!badge) return;
     if (isProUser()) {
       badge.innerText = "★ PRO UNLIMITED";
       badge.className = "btn-plan pro";
@@ -152,7 +154,7 @@
       document.getElementById("paywallModal").style.display = "none";
       updatePlanBadge(SQL_DB.getRows().length);
     } else {
-      alert("Invalid License Key. Magbayad muna via GCash/Maya o makipag-ugnayan sa MediFlow support.");
+      alert("Invalid License Key. Magbayad muna via GCash/Maya.");
     }
   }
 
@@ -169,21 +171,12 @@
     query: function(sql, params) {
       var rows = this.getRows();
       var upper = sql.trim().toUpperCase();
-
       if (upper.indexOf("SELECT") === 0) {
         return rows.slice().sort(function(a, b) { return b.id - a.id; });
       }
       if (upper.indexOf("INSERT INTO PATIENTS") === 0) {
         var maxId = rows.reduce(function(max, item) { return item.id > max ? item.id : max; }, 0);
-        rows.push({
-          id: maxId + 1,
-          name: params.name,
-          hist: params.hist,
-          doc: params.doc,
-          room: params.room,
-          time: params.time,
-          bill: params.bill
-        });
+        rows.push({ id: maxId + 1, name: params.name, hist: params.hist, doc: params.doc, room: params.room, time: params.time, bill: params.bill });
         this.saveRows(rows);
         return true;
       }
@@ -192,13 +185,8 @@
         this.saveRows(rows);
         return true;
       }
-      if (upper.indexOf("DELETE FROM PATIENTS") === 0) {
-        this.saveRows([]);
-        return true;
-      }
     }
   };
-
   function render() {
     document.getElementById("errBox").style.display = "none";
     for (var i = 1; i <= 4; i++) {
@@ -242,11 +230,8 @@
       data.m = Number(document.getElementById("inM").value) || 0;
       data.r = Number(document.getElementById("inR").value) || 0;
     } else if (step === 4 && dir > 0) {
-      if (!checkSubscription(SQL_DB.getRows().length)) {
-        return;
-      }
-
-      SQL_DB.query("INSERT INTO patients (name, hist, doc, room, time, bill) VALUES (?, ?, ?, ?, ?, ?)", {
+      if (!checkSubscription(SQL_DB.getRows().length)) return;
+      SQL_DB.query("INSERT INTO patients", {
         name: data.name,
         hist: data.hist || "None",
         doc: data.doc || "Unassigned",
@@ -265,7 +250,7 @@
   }
 
   function openDB() {
-    var recs = SQL_DB.query("SELECT * FROM patients ORDER BY id DESC");
+    var recs = SQL_DB.query("SELECT");
     var rows = "";
     for (var i = 0; i < recs.length; i++) {
       var x = recs[i];
@@ -277,7 +262,7 @@
 
   function delRec(id) {
     if (!confirm("Delete record #" + id + " from SQL?")) return;
-    SQL_DB.query("DELETE FROM patients WHERE id = ?", { id: id });
+    SQL_DB.query("DELETE FROM PATIENTS WHERE ID", { id: id });
     openDB();
   }
 
@@ -286,9 +271,7 @@
     var sqlDump = SQL_DB.schema + "\nDELETE FROM patients;\n";
     for (var i = 0; i < recs.length; i++) {
       var r = recs[i];
-      sqlDump += "INSERT INTO patients (id, name, hist, doc, room, time, bill) VALUES (" +
-        r.id + ", '" + String(r.name).replace(/'/g, "''") + "', '" + String(r.hist).replace(/'/g, "''") + "', '" +
-        String(r.doc).replace(/'/g, "''") + "', '" + String(r.room).replace(/'/g, "''") + "', '" + String(r.time) + "', " + Number(r.bill) + ");\n";
+      sqlDump += "INSERT INTO patients (id, name, hist, doc, room, time, bill) VALUES (" + r.id + ", '" + String(r.name).replace(/'/g, "''") + "', '" + String(r.hist).replace(/'/g, "''") + "', '" + String(r.doc).replace(/'/g, "''") + "', '" + String(r.room).replace(/'/g, "''") + "', '" + String(r.time) + "', " + Number(r.bill) + ");\n";
     }
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([sqlDump], { type: "application/sql" }));
@@ -304,18 +287,9 @@
       var lines = reader.result.split("\n");
       var imported = [];
       for (var i = 0; i < lines.length; i++) {
-        var line = lines[i].trim();
-        var match = line.match(/^INSERT INTO patients.*VALUES\s*\((\d+),\s*'((?:''|[^'])*)',\s*'((?:''|[^'])*)',\s*'((?:''|[^'])*)',\s*'((?:''|[^'])*)',\s*'((?:''|[^'])*)',\s*([\d.]+)\);$/i);
+        var match = lines[i].trim().match(/^INSERT INTO patients.*VALUES\s*\((\d+),\s*'((?:''|[^'])*)',\s*'((?:''|[^'])*)',\s*'((?:''|[^'])*)',\s*'((?:''|[^'])*)',\s*'((?:''|[^'])*)',\s*([\d.]+)\);$/i);
         if (match) {
-          imported.push({
-            id: Number(match[1]),
-            name: match[2].replace(/''/g, "'"),
-            hist: match[3].replace(/''/g, "'"),
-            doc: match[4].replace(/''/g, "'"),
-            room: match[5].replace(/''/g, "'"),
-            time: match[6],
-            bill: Number(match[7])
-          });
+          imported.push({ id: Number(match[1]), name: match[2].replace(/''/g, "'"), hist: match[3].replace(/''/g, "'"), doc: match[4].replace(/''/g, "'"), room: match[5].replace(/''/g, "'"), time: match[6], bill: Number(match[7]) });
         }
       }
       if (imported.length > 0) {
@@ -323,7 +297,7 @@
         openDB();
         alert("Imported " + imported.length + " SQL records successfully!");
       } else {
-        alert("No valid INSERT INTO patients statements found in the .sql file.");
+        alert("No valid INSERT INTO patients statements found.");
       }
     };
     reader.readAsText(file);
@@ -331,3 +305,8 @@
 
   var initialCount = SQL_DB.getRows().length;
   document.getElementById("cnt").innerText = initialCount;
+  updatePlanBadge(initialCount);
+  render();
+</script>
+</body>
+</html>
