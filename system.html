@@ -46,7 +46,7 @@
   <div class="hdr">
     <h1>MediFlow HMS — Patient Intake</h1>
     <div class="hdr-actions">
-      <button type="button" id="planBadge" class="btn-plan" onclick="openPaywall()">Free Trial (0/5)</button>
+      <button type="button" id="planBadge" class="btn-plan" onclick="openPaywall()">Free Trial (0/20)</button>
       <button type="button" class="btn-db" onclick="openDB()">View SQL Database (<span id="cnt">0</span>)</button>
     </div>
   </div>
@@ -112,18 +112,18 @@
 
     <h2 style="margin:0 0 6px; font-size:20px; color:#0f172a;">Upgrade to MediFlow Unlimited</h2>
     <p style="margin:0 0 14px; font-size:12.5px; color:#64748b; line-height:1.4;">
-      You have reached the <b>5-patient free trial limit</b>. Subscribe for unlimited patient records, scheduling, and automated billing.
+      You have reached the <b>20-patient free trial limit</b>. Subscribe for unlimited patient records, scheduling, and automated billing.
     </p>
 
     <!-- Plan Selection Cards -->
     <div style="display:flex; gap:10px; margin-bottom:14px;">
-      <div id="plan1Btn" onclick="selectPlan( 500)" style="flex:1; border:2px solid #2563eb; background:#eff6ff; border-radius:10px; padding:12px 8px; cursor:pointer; text-align:center; transition:0.2s;">
+      <div id="plan1Btn" onclick="selectPlan(1, 500)" style="flex:1; border:2px solid #2563eb; background:#eff6ff; border-radius:10px; padding:12px 8px; cursor:pointer; text-align:center; transition:0.2s;">
         <div style="font-weight:bold; color:#1e293b; font-size:13px;">1 Month</div>
         <div style="color:#e11d48; font-weight:bold; font-size:18px; margin:2px 0;">₱500</div>
         <div style="font-size:11px; color:#64748b;">Standard Plan</div>
       </div>
 
-      <div id="plan2Btn" onclick="selectPlan(2, 1,000)" style="flex:1; border:2px solid #cbd5e1; background:#ffffff; border-radius:10px; padding:12px 8px; cursor:pointer; text-align:center; position:relative; transition:0.2s;">
+      <div id="plan2Btn" onclick="selectPlan(2, 1000)" style="flex:1; border:2px solid #cbd5e1; background:#ffffff; border-radius:10px; padding:12px 8px; cursor:pointer; text-align:center; position:relative; transition:0.2s;">
         <span style="position:absolute; top:-9px; right:8px; background:#10b981; color:#ffffff; font-size:9.5px; font-weight:bold; padding:2px 7px; border-radius:999px;">SAVE ₱200</span>
         <div style="font-weight:bold; color:#1e293b; font-size:13px;">2 Months</div>
         <div style="color:#e11d48; font-weight:bold; font-size:18px; margin:2px 0;">₱1000</div>
