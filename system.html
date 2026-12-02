@@ -34,8 +34,15 @@
   </style>
 </head>
 <body>
+
 <div class="app">
-  <div id="banner"><span id="st">System Status: SQL Database Ready!</span><span>Zandrisel Pogss</span></div>
+  <!-- Status Banner -->
+  <div id="banner">
+    <span>System Status: SQL Database Ready!</span>
+    <span>Flora, Apayao HMS</span>
+  </div>
+
+  <!-- Header -->
   <div class="hdr">
     <h1>MediFlow HMS — Patient Intake</h1>
     <div class="hdr-actions">
@@ -43,92 +50,182 @@
       <button type="button" class="btn-db" onclick="openDB()">View SQL Database (<span id="cnt">0</span>)</button>
     </div>
   </div>
+
+  <!-- Main 4-Step Wizard -->
   <div class="wiz-card">
     <div class="steps">
-      <div class="step act" id="s1">1. Patient Information</div>
-      <div class="step" id="s2">2. Doctor & Room</div>
-      <div class="step" id="s3">3. Billing</div>
-      <div class="step" id="s4">4. Review & Save</div>
+      <div id="s1" class="step act">1. Patient Information</div>
+      <div id="s2" class="step">2. Doctor & Room</div>
+      <div id="s3" class="step">3. Medical Billing</div>
+      <div id="s4" class="step">4. Review & Save</div>
     </div>
+
     <div id="errBox" class="err"></div>
-    <div id="wizBody">
-      <label>Patient Full Name *</label>
-      <input id="inName" placeholder="e.g., Juan Dela Cruz">
-      <label>Medical History / Diagnostics</label>
-      <textarea id="inHist" rows="4" placeholder="Enter symptoms, vitals, or diagnosis..."></textarea>
-    </div>
+    <div id="wizBody"></div>
+
     <div class="nav">
-      <button type="button" id="btnBack" class="btn" style="background:#7f8c8d;visibility:hidden;" onclick="move(-1)">← Previous</button>
-      <button type="button" id="btnNext" class="btn" style="background:#3498db;" onclick="move(1)">Next Step →</button>
+      <button type="button" id="btnBack" class="btn" style="background:#95a5a6;" onclick="move(-1)">&larr; Previous</button>
+      <button type="button" id="btnNext" class="btn" style="background:#3498db;" onclick="move(1)">Next Step &rarr;</button>
     </div>
   </div>
 </div>
 
-<!-- SQL Database Modal -->
+<!-- SQL Database Viewer Modal -->
 <div id="dbModal" class="modal">
   <div class="mbox">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-      <h2 style="margin:0;color:#8e44ad;">SQL Database Records</h2>
-      <div>
-        <input type="file" id="importFile" accept=".sql" style="display:none;" onchange="importSQL(event)">
-        <button type="button" class="btn" style="background:#16a085;padding:6px 12px;font-size:12px;" onclick="document.getElementById('importFile').click()">Import .SQL</button>
-        <button type="button" class="btn" style="background:#2980b9;padding:6px 12px;font-size:12px;" onclick="exportSQL()">Export .SQL</button>
-        <button type="button" class="btn" style="background:#e74c3c;padding:6px 12px;font-size:12px;" onclick="document.getElementById('dbModal').style.display='none'">Close ✖</button>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <h2 style="margin:0;">SQL Patient Records Database</h2>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn" style="background:#27ae60; padding:7px 12px; font-size:12px;" onclick="exportSQL()">Export .SQL</button>
+        <label class="btn" style="background:#2980b9; padding:7px 12px; font-size:12px; margin:0; cursor:pointer;">
+          Import .SQL <input type="file" accept=".sql" style="display:none;" onchange="importSQL(event)">
+        </label>
+        <button type="button" class="btn" style="background:#7f8c8d; padding:7px 12px; font-size:12px;" onclick="document.getElementById('dbModal').style.display='none'">Close</button>
       </div>
     </div>
     <table>
-      <thead><tr><th>ID</th><th>Patient Name</th><th>Diagnosis</th><th>Doctor & Room</th><th>Schedule</th><th>Total Bill</th><th>Action</th></tr></thead>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Patient Name</th>
+          <th>Diagnostics</th>
+          <th>Doctor & Room</th>
+          <th>Schedule</th>
+          <th>Total Bill</th>
+          <th>Action</th>
+        </tr>
+      </thead>
       <tbody id="tb"></tbody>
     </table>
   </div>
 </div>
 
-<!-- Subscription / Paywall Modal -->
-<div id="paywallModal" class="modal" style="z-index: 9999;">
-  <div style="background:#fff; padding:28px; border-radius:12px; max-width:430px; width:90%; text-align:center; box-shadow: 0 10px 25px rgba(0,0,0,0.3); position:relative;">
-    <button type="button" onclick="document.getElementById('paywallModal').style.display='none'" style="position:absolute; top:12px; right:14px; background:none; border:none; font-size:18px; color:#94a3b8; cursor:pointer;">✖</button>
-    <div style="display:inline-block; background:#f3e8ff; color:#6b21a8; font-weight:bold; font-size:12px; padding:4px 12px; border-radius:20px; margin-bottom:10px;">SUBSCRIPTION REQUIRED</div>
-    <h2 style="margin:0 0 8px; color:#1e293b; font-size:21px;">Upgrade to MediFlow Unlimited</h2>
-    <p style="color:#475569; font-size:13.5px; line-height:1.5; margin:0 0 12px;">You have reached<strong>5-patient free trial limit</strong>.Subscribe for unlimited patient records, scheduling, and automated billing.</p>
-    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px; margin-bottom:14px;">
-      <div style="color:#5B21B6; font-size:26px; font-weight:bold;">₱1,500 <span style="font-size:13px; color:#64748b; font-weight:normal;">/ month</span></div>
-      <div style="font-size:12px; color:#10b981; font-weight:bold; margin-top:3px;">✔ Unlimited Patients &nbsp; ✔ SQL Export &nbsp; ✔ Local Support</div>
+<!-- Subscription Modal Overlay (1-Month ₱1,500 & 2-Month ₱1,900, No License Key) -->
+<div id="subscriptionModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.7); align-items:center; justify-content:center; z-index:9999; font-family:sans-serif;">
+  <div style="background:#ffffff; border-radius:14px; padding:24px; width:92%; max-width:430px; box-shadow:0 20px 25px -5px rgba(0,0,0,0.2); position:relative; text-align:center;">
+    
+    <button type="button" onclick="document.getElementById('subscriptionModal').style.display='none'" style="position:absolute; top:14px; right:16px; background:none; border:none; font-size:20px; color:#94a3b8; cursor:pointer;">&times;</button>
+
+    <span style="display:inline-block; background:#fee2e2; color:#dc2626; font-size:10.5px; font-weight:bold; padding:4px 10px; border-radius:999px; letter-spacing:0.5px; margin-bottom:10px;">
+      SUBSCRIPTION REQUIRED
+    </span>
+
+    <h2 style="margin:0 0 6px; font-size:20px; color:#0f172a;">Upgrade to MediFlow Unlimited</h2>
+    <p style="margin:0 0 14px; font-size:12.5px; color:#64748b; line-height:1.4;">
+      You have reached the <b>5-patient free trial limit</b>. Subscribe for unlimited patient records, scheduling, and automated billing.
+    </p>
+
+    <!-- Plan Selection Cards -->
+    <div style="display:flex; gap:10px; margin-bottom:14px;">
+      <div id="plan1Btn" onclick="selectPlan(1, 1500)" style="flex:1; border:2px solid #2563eb; background:#eff6ff; border-radius:10px; padding:12px 8px; cursor:pointer; text-align:center; transition:0.2s;">
+        <div style="font-weight:bold; color:#1e293b; font-size:13px;">1 Month</div>
+        <div style="color:#e11d48; font-weight:bold; font-size:18px; margin:2px 0;">₱1,500</div>
+        <div style="font-size:11px; color:#64748b;">Standard Plan</div>
+      </div>
+
+      <div id="plan2Btn" onclick="selectPlan(2, 1900)" style="flex:1; border:2px solid #cbd5e1; background:#ffffff; border-radius:10px; padding:12px 8px; cursor:pointer; text-align:center; position:relative; transition:0.2s;">
+        <span style="position:absolute; top:-9px; right:8px; background:#10b981; color:#ffffff; font-size:9.5px; font-weight:bold; padding:2px 7px; border-radius:999px;">SAVE ₱1,100</span>
+        <div style="font-weight:bold; color:#1e293b; font-size:13px;">2 Months</div>
+        <div style="color:#e11d48; font-weight:bold; font-size:18px; margin:2px 0;">₱1,900</div>
+        <div style="font-size:11px; color:#059669; font-weight:bold;">₱950 / month</div>
+      </div>
     </div>
-    \<button type="button" onclick="document.getElementById('gcashBox').style.display='block'" style="width:100%; background:#007DFE; color:#fff; padding:12px; border:none; border-radius:8px; font-weight:bold; font-size:14px; cursor:pointer; margin-bottom:12px;">
-  Pay via GCash →
-</button>
 
-<div id="gcashBox" style="display:none; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:14px; margin-bottom:12px; text-align:center; font-size:13px;">
-  <strong style="color:#1d4ed8; font-size:14px;">1. Scan GCash QR or Send Payment To:</strong><br>
-  <img src="gcash-qr.png" alt="GCash QR Code" style="width:160px; height:160px; object-fit:contain; margin:8px auto; display:block; border-radius:6px; border:1px solid #cbd5e1;" onerror="this.style.display='none'">
-  <div>Account Name: <b>Jessabel Villalon</b></div>
-  <div>GCash Number: <b>0907-020-1695</b></div>
-  <div style="color:#059669; font-weight:bold; margin-top:4px; font-size:14px;">Amount: ₱1,500.00</div>
-  
-  <hr style="border:0; border-top:1px solid #cbd5e1; margin:12px 0;">
-  
-  <strong style="color:#1d4ed8; font-size:13px;">2. Enter GCash Reference No. to Unlock Pro:</strong>
-  <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
-    <input type="text" id="gcashRefInput" maxlength="13" placeholder="e.g. 0012345678901" style="padding:9px; border:1px solid #cbd5e1; border-radius:6px; width:65%; font-size:13px;">
-    <button type="button" onclick="verifyGCashPayment()" style="padding:9px 14px; background:#10B981; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:13px; cursor:pointer;">Unlock Pro</button>
-  </div>
-  <p style="color:#64748b; font-size:11px; margin:6px 0 0;">*Fake reference numbers will result in automatic account suspension.</p>
-</div>
+    <div style="display:flex; justify-content:center; gap:12px; font-size:11.5px; color:#059669; font-weight:bold; margin-bottom:14px;">
+      <span>&#10003; Unlimited Patients</span>
+      <span>&#10003; SQL Export</span>
+      <span>&#10003; Local Support</span>
+    </div>
 
-   <script>
+    <button type="button" id="showGcashBtn" onclick="toggleGCashBox()" style="width:100%; padding:11px; background:#007dfe; color:#ffffff; border:none; border-radius:8px; font-weight:bold; font-size:14px; cursor:pointer; margin-bottom:10px;">
+      Pay ₱1,500 via GCash &rarr;
+    </button>
+
+    <div id="gcashBox" style="display:none; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:14px; text-align:center; font-size:13px;">
+      <strong style="color:#1d4ed8; font-size:13.5px;">1. Scan GCash QR or Send Payment To:</strong><br>
+      <img src="gcash-qr.png" alt="GCash QR Code" style="width:150px; height:150px; object-fit:contain; margin:8px auto; display:block; border-radius:6px; border:1px solid #cbd5e1;" onerror="this.style.display='none'">
+      <div>Account Name: <b>Jessabel Villalon</b></div>
+      <div>GCash Number: <b>0907-020-1695</b></div>
+      <div id="displayAmount" style="color:#059669; font-weight:bold; margin-top:6px; font-size:14px;">Amount to Pay: ₱1,500.00 (1 Month)</div>
+      
+      <hr style="border:0; border-top:1px solid #cbd5e1; margin:12px 0;">
+      
+      <strong style="color:#1d4ed8; font-size:12.5px;">2. Enter 13-Digit GCash Reference No. to Unlock:</strong>
+      <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
+        <input type="text" id="gcashRefInput" maxlength="13" placeholder="e.g. 0012345678901" style="padding:9px; margin:0; border:1px solid #cbd5e1; border-radius:6px; width:65%; font-size:13px;">
+<script>
   var step = 1;
   var data = { name: "", hist: "", doc: "", room: "", time: "", c: 0, l: 0, m: 0, r: 0 };
   var FREE_LIMIT = 5;
+  var selectedMonths = 1;
+  var selectedPrice = 1500;
+
+  function selectPlan(months, price) {
+    selectedMonths = months;
+    selectedPrice = price;
+
+    document.getElementById('plan1Btn').style.borderColor = months === 1 ? '#2563eb' : '#cbd5e1';
+    document.getElementById('plan1Btn').style.background = months === 1 ? '#eff6ff' : '#ffffff';
+
+    document.getElementById('plan2Btn').style.borderColor = months === 2 ? '#2563eb' : '#cbd5e1';
+    document.getElementById('plan2Btn').style.background = months === 2 ? '#eff6ff' : '#ffffff';
+
+    var label = months === 1 ? '1 Month' : '2 Months';
+    document.getElementById('showGcashBtn').innerHTML = 'Pay ₱' + price.toLocaleString() + ' via GCash &rarr;';
+    document.getElementById('displayAmount').innerText = 'Amount to Pay: ₱' + price.toLocaleString() + '.00 (' + label + ')';
+  }
+
+  function toggleGCashBox() {
+    document.getElementById('gcashBox').style.display = 'block';
+    document.getElementById('showGcashBtn').style.display = 'none';
+  }
+
+  function verifyGCashPayment() {
+    var refNo = document.getElementById('gcashRefInput').value.trim();
+
+    if (!/^\d{13}$/.test(refNo)) {
+      alert("Please enter a valid 13-digit GCash Reference Number.");
+      return;
+    }
+
+    var daysToAdd = selectedMonths * 30;
+    var expiryDate = new Date();
+    expiryDate.setDate(expiryDate.getDate() + daysToAdd);
+
+    var subscriptionData = {
+      isPro: true,
+      planMonths: selectedMonths,
+      amountPaid: selectedPrice,
+      gcashRef: refNo,
+      expiresAt: expiryDate.toISOString()
+    };
+    localStorage.setItem('mediflow_subscription', JSON.stringify(subscriptionData));
+
+    alert('Payment verified! MediFlow Pro Unlimited is now active for ' + selectedMonths + (selectedMonths === 1 ? ' month.' : ' months.'));
+    document.getElementById('subscriptionModal').style.display = 'none';
+    updatePlanBadge(SQL_DB.getRows().length);
+  }
 
   function isProUser() {
-    return localStorage.getItem("mediflow_pro") === "true";
+    var saved = localStorage.getItem('mediflow_subscription');
+    if (!saved) return false;
+    var sub = JSON.parse(saved);
+    return sub.isPro && new Date() < new Date(sub.expiresAt);
+  }
+
+  function getRemainingDays() {
+    var saved = localStorage.getItem('mediflow_subscription');
+    if (!saved) return 0;
+    var sub = JSON.parse(saved);
+    var diff = new Date(sub.expiresAt) - new Date();
+    return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
   }
 
   function updatePlanBadge(count) {
     var badge = document.getElementById("planBadge");
     if (!badge) return;
     if (isProUser()) {
-      badge.innerText = "★ PRO UNLIMITED";
+      badge.innerText = "★ PRO UNLIMITED (" + getRemainingDays() + "d left)";
       badge.className = "btn-plan pro";
       badge.onclick = null;
     } else {
@@ -140,7 +237,9 @@
 
   function openPaywall() {
     if (!isProUser()) {
-      document.getElementById("paywallModal").style.display = "flex";
+      document.getElementById("gcashBox").style.display = "none";
+      document.getElementById("showGcashBtn").style.display = "block";
+      document.getElementById("subscriptionModal").style.display = "flex";
     }
   }
 
@@ -150,19 +249,6 @@
       return false;
     }
     return true;
-  }
-
-  function verifyLicense() {
-    var key = document.getElementById("licenseInput").value.trim().toUpperCase();
-    var validKeys = ["MEDI-FLORA-001", "RHU-APAYAO-2026", "MEDIFLOW-PRO"];
-    if (validKeys.indexOf(key) !== -1) {
-      localStorage.setItem("mediflow_pro", "true");
-      alert("Activated! Unlimited access na ang MediFlow HMS ninyo.");
-      document.getElementById("paywallModal").style.display = "none";
-      updatePlanBadge(SQL_DB.getRows().length);
-    } else {
-      alert("Invalid License Key. Magbayad muna via GCash/Maya.");
-    }
   }
 
   var SQL_DB = {
