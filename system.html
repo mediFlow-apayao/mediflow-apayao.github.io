@@ -117,7 +117,7 @@
 
     <!-- Plan Selection Cards -->
     <div style="display:flex; gap:10px; margin-bottom:14px;">
-      <div id="plan1Btn" onclick="selectPlan(1, 500)" style="flex:1; border:2px solid #2563eb; background:#eff6ff; border-radius:10px; padding:12px 8px; cursor:pointer; text-align:center; transition:0.2s;">
+      <div id="plan1Btn" onclick="selectPlan( 500)" style="flex:1; border:2px solid #2563eb; background:#eff6ff; border-radius:10px; padding:12px 8px; cursor:pointer; text-align:center; transition:0.2s;">
         <div style="font-weight:bold; color:#1e293b; font-size:13px;">1 Month</div>
         <div style="color:#e11d48; font-weight:bold; font-size:18px; margin:2px 0;">₱500</div>
         <div style="font-size:11px; color:#64748b;">Standard Plan</div>
@@ -146,7 +146,7 @@
       <img src="gcash-qr.png" alt="GCash QR Code" style="width:150px; height:150px; object-fit:contain; margin:8px auto; display:block; border-radius:6px; border:1px solid #cbd5e1;" onerror="this.style.display='none'">
       <div>Account Name: <b>Jessabel Villalon</b></div>
       <div>GCash Number: <b>0907-020-1695</b></div>
-      <div id="displayAmount" style="color:#059669; font-weight:bold; margin-top:6px; font-size:14px;">Amount to Pay: ₱1,500.00 (1 Month)</div>
+      <div id="displayAmount" style="color:#059669; font-weight:bold; margin-top:6px; font-size:14px;">Amount to Pay: ₱500.00 (1 Month)</div>
       
       <hr style="border:0; border-top:1px solid #cbd5e1; margin:12px 0;">
       
@@ -156,9 +156,9 @@
 <script>
   var step = 1;
   var data = { name: "", hist: "", doc: "", room: "", time: "", c: 0, l: 0, m: 0, r: 0 };
-  var FREE_LIMIT = 5;
+  var FREE_LIMIT = 20;
   var selectedMonths = 1;
-  var selectedPrice = 1500;
+  var selectedPrice =500;
 
   function selectPlan(months, price) {
     selectedMonths = months;
