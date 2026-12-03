@@ -288,7 +288,8 @@
         <strong style="color:#1d4ed8;">1. Send GCash Payment To:</strong><br>
         <img src="gcash-qr.png" alt="GCash QR Code" style="width:140px; height:140px; object-fit:contain; margin:8px auto; display:block; border-radius:8px; border:1px solid #cbd5e1;" onerror="this.style.display='none'">
         <div>Account: <b>Jessabel Villalon</b> | <b>0907-020-1695</b></div>
-<script>
+
+   <script>
   var step = 1;
   var data = { name: "", ageSex: "", triage: "Routine", bp: "", temp: "", pulse: "", hist: "", doc: "", ward: "Emergency Room (ER)", room: "", time: "", c: 0, l: 0, m: 0, r: 0, ph: 0 };
   var FREE_LIMIT = 5;
@@ -340,7 +341,7 @@
     localStorage.setItem('mediflow_subscription', JSON.stringify({
       isPro: true, planMonths: selectedMonths, amountPaid: selectedPrice, gcashRef: refNo, expiresAt: expiryDate.toISOString()
     }));
-    alert('Payment verified! MediFlow Pro Unlimited is now active for ' + selectedMonths + (selectedMonths === 1 ? ' month.' : ' months.'));
+    alert('Payment verified! MediFlow Pro Unlimited is now active.');
     document.getElementById('subscriptionModal').style.display = 'none';
     updateHospitalDashboard(SQL_DB.getRows());
   }
@@ -358,7 +359,6 @@
     var sub = JSON.parse(saved);
     return Math.max(0, Math.ceil((new Date(sub.expiresAt) - new Date()) / (1000 * 60 * 60 * 24)));
   }
-
   function updateHospitalDashboard(rows) {
     var count = rows.length;
     document.getElementById("cnt").innerText = count;
@@ -441,6 +441,92 @@
       }
     }
   };
+  function render() {
+    document.getElementById("errBox").style.display = "none";
+    for (var i = 1; i <= 4; i++) {
+      var el = document.getElementById("s" + i);
+      el.className = "step" + (i === step ? " act" : (i < step ? " done" : ""));
+    }
+    var box = document.getElementById("wizBody");
+    if (step === 1) {
+      var tRoutine = data.triage === 'Routine' ? 'border-color:#7c3aed;background:#f3e8ff;color:#581c87;' : '';
+      var tUrgent = data.triage === 'Urgent' ? 'border-color:#d97706;background:#fef3c7;color:#92400e;' : '';
+      var tEmergency = data.triage === 'Emergency' ? 'border-color:#dc2626;background:#fee2e2;color:#991b1b;' : '';
+      box.innerHTML = "<div class='grid-2'><div><label>Patient Full Name *</label><input id='inName' value='" + data.name + "' placeholder='e.g., Juan Dela Cruz'></div><div><label>Age / Sex</label><input id='inAgeSex' value='" + data.ageSex + "' placeholder='e.g., 34 / Male'></div></div><label>Hospital Triage Priority</label><div class='triage-row'><div class='triage-opt' style='" + tRoutine + "' onclick=\"setTriage('Routine')\">🟣 Routine OPD</div><div class='triage-opt' style='" + tUrgent + "' onclick=\"setTriage('Urgent')\">🟠 Urgent Care</div><div class='triage-opt' style='" + tEmergency + "' onclick=\"setTriage('Emergency')\">🔴 Emergency (ER)</div></div><div class='grid-3'><div><label>Blood Pressure (BP)</label><input id='inBP' value='" + data.bp + "' placeholder='120/80 mmHg'></div><div><label>Temperature</label><input id='inTemp' value='" + data.temp + "' placeholder='36.8 °C'></div><div><label>Pulse Rate</label><input id='inPulse' value='" + data.pulse + "' placeholder='78 bpm'></div></div><label>Medical History / Diagnostics</label><textarea id='inHist' rows='3' placeholder='Enter symptoms, vitals, or diagnosis...'>" + data.hist + "</textarea>";
+    } else if (step === 2) {
+      box.innerHTML = "<label>Attending Doctor</label><input id='inDoc' value='" + data.doc + "' placeholder='e.g., Dr. Maria Santos, MD'><div class='grid-2'><div><label>Hospital Department / Ward</label><select id='inWard'><option " + (data.ward==='Emergency Room (ER)'?'selected':'') + ">Emergency Room (ER)</option><option " + (data.ward==='Outpatient Dept (OPD)'?'selected':'') + ">Outpatient Dept (OPD)</option><option " + (data.ward==='Ward A'?'selected':'') + ">Ward A</option><option " + (data.ward==='Ward B'?'selected':'') + ">Ward B</option><option " + (data.ward==='ICU / Isolation'?'selected':'') + ">ICU / Isolation</option></select></div><div><label>Room / Bed Number</label><input id='inRoom' value='" + data.room + "' placeholder='e.g., Bed 3'></div></div><label>Schedule Date &amp; Time</label><input type='datetime-local' id='inTime' value='" + data.time + "'>";
+    } else if (step === 3) {
+      box.innerHTML = "<div class='grid-2'><div><label>Consultation Fee (₱)</label><input type='number' id='inC' value='" + data.c + "' min='0'></div><div><label>Laboratory Screening Fee (₱)</label><input type='number' id='inL' value='" + data.l + "' min='0'></div><div><label>Pharmacy Medicine Cost (₱)</label><input type='number' id='inM' value='" + data.m + "' min='0'></div><div><label>Room Charges (₱)</label><input type='number' id='inR' value='" + data.r + "' min='0'></div></div><label style='color:#059669;'>PhilHealth / HMO Benefit Deduction (₱)</label><input type='number' id='inPH' value='" + data.ph + "' min='0' placeholder='0'>";
+    } else if (step === 4) {
+      var gross = data.c + data.l + data.m + data.r;
+      var netTotal = Math.max(0, gross - data.ph);
+      var fullNotes = "[" + data.triage + "] " + (data.ageSex ? "(" + data.ageSex + ") " : "") + (data.bp ? "[BP: " + data.bp + "] " : "") + (data.temp ? "[Temp: " + data.temp + "] " : "") + (data.pulse ? "[HR: " + data.pulse + "] " : "") + (data.hist || "None");
+      box.innerHTML = "<div class='review'><div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;'><strong style='color:#4c1d95;font-size:15px;'>🏥 HOSPITAL ADMISSION &amp; BILLING SLIP</strong><button type='button' onclick='window.print()' style='background:#7c3aed;color:#fff;border:none;padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:700;cursor:pointer;'>🖨️ Print Slip</button></div><strong>Patient Name:</strong> " + data.name + "<br><strong>Clinical Summary:</strong> " + fullNotes + "<br><strong>Attending Doctor:</strong> " + (data.doc || "Unassigned") + "<br><strong>Ward / Room:</strong> " + data.ward + (data.room ? " - " + data.room : "") + "<br><strong>Schedule:</strong> " + (data.time || "Not Set") + "<br><hr style='border:0; border-top:1px solid #d8b4fe; margin:10px 0;'>Gross Charges: ₱" + gross.toFixed(2) + " &nbsp;|&nbsp; PhilHealth/HMO: -₱" + data.ph.toFixed(2) + "<br><strong style='color:#6b21a8;font-size:16px;'>Net Hospital Bill: ₱" + netTotal.toFixed(2) + "</strong></div>";
+    }
+    document.getElementById("btnBack").style.visibility = step === 1 ? "hidden" : "visible";
+    var next = document.getElementById("btnNext");
+    next.innerText = step === 4 ? "Save Record to SQL" : "Next Step →";
+    next.style.background = step === 4 ? "linear-gradient(135deg, #10b981 0%, #059669 100%)" : "linear-gradient(135deg, #9333ea 0%, #6b21a8 100%)";
+  }
+
+  function move(dir) {
+    if (step === 1) {
+      data.name = document.getElementById("inName").value.trim();
+      data.ageSex = document.getElementById("inAgeSex").value.trim();
+      data.bp = document.getElementById("inBP").value.trim();
+      data.temp = document.getElementById("inTemp").value.trim();
+      data.pulse = document.getElementById("inPulse").value.trim();
+      data.hist = document.getElementById("inHist").value.trim();
+      if (dir > 0 && !data.name) {
+        var err = document.getElementById("errBox");
+        err.innerText = "✖ Please enter the Patient Full Name before moving to Step 2.";
+        err.style.display = "block";
+        return;
+      }
+    } else if (step === 2) {
+      data.doc = document.getElementById("inDoc").value.trim();
+      data.ward = document.getElementById("inWard").value;
+      data.room = document.getElementById("inRoom").value.trim();
+      data.time = document.getElementById("inTime").value;
+    } else if (step === 3) {
+      data.c = Number(document.getElementById("inC").value) || 0;
+      data.l = Number(document.getElementById("inL").value) || 0;
+      data.m = Number(document.getElementById("inM").value) || 0;
+      data.r = Number(document.getElementById("inR").value) || 0;
+      data.ph = Number(document.getElementById("inPH").value) || 0;
+    } else if (step === 4 && dir > 0) {
+      if (!checkSubscription(SQL_DB.getRows().length)) return;
+      var combinedHist = "[" + data.triage + "] " + (data.ageSex ? "(" + data.ageSex + ") " : "") + (data.bp ? "[BP: " + data.bp + "] " : "") + (data.temp ? "[Temp: " + data.temp + "] " : "") + (data.pulse ? "[HR: " + data.pulse + "] " : "") + (data.hist || "None");
+      var combinedRoom = data.ward + (data.room ? " - " + data.room : "");
+      var finalBill = Math.max(0, (data.c + data.l + data.m + data.r) - data.ph);
+      SQL_DB.query("INSERT INTO patients", { name: data.name, hist: combinedHist, doc: data.doc || "Unassigned", room: combinedRoom, time: data.time || "Not Set", bill: finalBill });
+      data = { name: "", ageSex: "", triage: "Routine", bp: "", temp: "", pulse: "", hist: "", doc: "", ward: "Emergency Room (ER)", room: "", time: "", c: 0, l: 0, m: 0, r: 0, ph: 0 };
+      step = 1;
+      render();
+      openDB();
+      return;
+    }
+    step += dir;
+    render();
+  }
+
+  function openDB() {
+    var recs = SQL_DB.query("SELECT");
+    var rows = "";
+    for (var i = 0; i < recs.length; i++) {
+      var x = recs[i];
+      rows += "<tr><td><b>#HMS-" + x.id + "</b></td><td><b>" + x.name + "</b></td><td>" + x.hist + "</td><td>" + x.doc + "<br><small style='color:#7c3aed;'>" + x.room + "</small></td><td>" + x.time + "</td><td style='color:#6b21a8;font-weight:bold;'>₱" + Number(x.bill).toFixed(2) + "</td><td><button type='button' class='btn' style='background:#ef4444;padding:4px 9px;font-size:11.5px;' onclick='delRec(" + x.id + ")'>Discharge</button></td></tr>";
+    }
+    document.getElementById("tb").innerHTML = rows || "<tr><td colspan='7' style='text-align:center;padding:24px;color:#6b7280;'>No records saved yet.</td></tr>";
+    document.getElementById("dbModal").style.display = "flex";
+  }
+
+  function delRec(id) {
+    if (!confirm("Discharge & delete record #HMS-" + id + " from SQL?")) return;
+    SQL_DB.query("DELETE FROM PATIENTS WHERE ID", { id: id });
+    openDB();
+  }
+
   function exportSQL() {
     var recs = SQL_DB.getRows();
     var sqlDump = SQL_DB.schema + "\nDELETE FROM patients;\n";
@@ -464,15 +550,6 @@
       for (var i = 0; i < lines.length; i++) {
         var match = lines[i].trim().match(/^INSERT INTO patients.*VALUES\s*\((\d+),\s*'((?:''|[^'])*)',\s*'((?:''|[^'])*)',\s*'((?:''|[^'])*)',\s*'((?:''|[^'])*)',\s*'((?:''|[^'])*)',\s*([\d.]+)\);$/i);
         if (match) {
-          imported.push({ id: Number(match[1]), name: match[2].replace(/''/g, "'"), hist: match[3].replace(/''/g, "'"), doc: match[4].replace(/''/g, "'"), room: match[5].replace(/''/g, "'"), time: match[6], bill: Number(match[7]) });
-        }
-      }
-      if (imported.length > 0) { SQL_DB.saveRows(imported); openDB(); alert("Imported " + imported.length + " SQL records successfully!"); }
-      else { alert("No valid INSERT INTO patients statements found."); }
-    };
-    reader.readAsText(file);
-  }
-
   updateHospitalDashboard(SQL_DB.getRows());
   render();
 </script>
