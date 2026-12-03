@@ -11,17 +11,17 @@
     * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     body {
       margin: 0;
-      padding: 28px 16px;
-      background: #f5f3ff;
+      padding: 24px 16px;
+      background: #f3f0ff;
       color: #1e1b4b;
       min-height: 100vh;
     }
     .shell {
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
-    /* Minimal Top Status Line */
+    /* Top Hospital Status Bar */
     .sys-bar {
       display: flex;
       justify-content: space-between;
@@ -29,58 +29,88 @@
       font-size: 12px;
       font-weight: 600;
       color: #5b21b6;
-      padding: 0 4px 12px;
+      background: #ffffff;
+      border: 1px solid #ddd6fe;
+      padding: 9px 16px;
+      border-radius: 10px;
+      margin-bottom: 14px;
     }
     .sys-status {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
     .sys-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       background: #10b981;
       border-radius: 50%;
     }
 
-    /* Main Split Container */
+    /* Hospital Main Window */
     .main-box {
       display: grid;
-      grid-template-columns: 240px 1fr;
+      grid-template-columns: 255px 1fr;
       background: #ffffff;
-      border-radius: 16px;
+      border-radius: 14px;
       border: 1px solid #ddd6fe;
-      box-shadow: 0 12px 32px -8px rgba(76, 29, 149, 0.12);
+      box-shadow: 0 10px 28px -6px rgba(76, 29, 149, 0.12);
       overflow: hidden;
     }
 
-    /* Left Purple Navigation Rail */
+    /* Left Hospital Rail */
     .rail {
       background: #2e1065;
       color: #f5f3ff;
-      padding: 26px 20px;
+      padding: 22px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .brand-title {
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .med-cross {
+      width: 36px;
+      height: 36px;
+      background: #7c3aed;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
       font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 16px;
       font-weight: 700;
-      letter-spacing: -0.3px;
       color: #ffffff;
       margin: 0;
     }
     .brand-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #c4b5fd;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
+    .rail-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #a78bfa;
+      margin: 20px 0 8px 4px;
+    }
     .rail-steps {
-      margin: 32px 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
     .step {
       padding: 10px 12px;
@@ -92,7 +122,7 @@
       transition: 0.15s;
     }
     .step.act {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
       font-weight: 600;
       border-left-color: #c084fc;
@@ -101,11 +131,23 @@
       color: #6ee7b7;
     }
 
+    .hosp-info {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 18px 0;
+      font-size: 11.5px;
+      color: #ddd6fe;
+      line-height: 1.6;
+    }
+    .hosp-info strong { color: #ffffff; display: block; margin-bottom: 2px; }
+
     .rail-actions {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
     .btn-rail {
@@ -113,37 +155,34 @@
       padding: 9px 12px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
       color: #ffffff;
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       text-align: left;
-      transition: 0.15s;
     }
-    .btn-rail:hover { background: rgba(255, 255, 255, 0.14); }
-    .btn-plan {
-      background: #6d28d9;
-      border-color: #8b5cf6;
-    }
-    .btn-plan.pro {
-      background: #059669;
-      border-color: #10b981;
-      cursor: default;
-    }
+    .btn-rail:hover { background: rgba(255, 255, 255, 0.15); }
+    .btn-plan { background: #6d28d9; border-color: #8b5cf6; }
+    .btn-plan.pro { background: #059669; border-color: #10b981; cursor: default; }
 
-    /* Right Form Workspace */
+    /* Right Clinical Form Area */
     .work {
-      padding: 28px 32px;
+      padding: 24px 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 460px;
+      min-height: 510px;
     }
     .work-hdr {
-      padding-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
       border-bottom: 1px solid #ede9fe;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .work-hdr h2 {
       margin: 0;
@@ -151,13 +190,22 @@
       font-weight: 700;
       color: #1e1b4b;
     }
+    .dept-tag {
+      background: #f3e8ff;
+      color: #6b21a8;
+      border: 1px solid #e9d5ff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
 
     label {
       display: block;
-      margin: 14px 0 6px;
+      margin: 12px 0 5px;
       font-size: 12.5px;
       font-weight: 600;
-      color: #4c1d95;
+      color: #3b0764;
     }
     input, textarea, select {
       width: 100%;
@@ -167,7 +215,6 @@
       border-radius: 8px;
       font-size: 13.5px;
       color: #1e1b4b;
-      transition: 0.15s;
     }
     input:focus, textarea:focus, select:focus {
       outline: none;
@@ -176,11 +223,12 @@
       box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
 
     .nav {
       display: flex;
       justify-content: space-between;
-      margin-top: 28px;
+      margin-top: 24px;
       padding-top: 16px;
       border-top: 1px solid #ede9fe;
     }
@@ -215,14 +263,13 @@
 
     /* Modals */
     .modal { display: none; position: fixed; inset: 0; background: rgba(30, 27, 75, 0.6); z-index: 999; justify-content: center; align-items: center; }
-    .mbox { background: #fff; padding: 24px; border-radius: 14px; width: 92%; max-width: 860px; max-height: 85vh; overflow-y: auto; }
+    .mbox { background: #fff; padding: 24px; border-radius: 14px; width: 92%; max-width: 880px; max-height: 85vh; overflow-y: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 14px; }
     th { background: #f5f3ff; color: #4c1d95; font-weight: 600; padding: 10px; border-bottom: 1px solid #ddd6fe; text-align: left; }
     td { padding: 10px; border-bottom: 1px solid #f3e8ff; }
 
-    @media (max-width: 720px) {
-      .main-box { grid-template-columns: 1fr; }
-      .grid-2 { grid-template-columns: 1fr; }
+    @media (max-width: 760px) {
+      .main-box, .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -235,31 +282,45 @@
   </div>
 
   <div class="main-box">
-    <!-- Left Vertical Stepper & Controls -->
+    <!-- Left Hospital Rail -->
     <div class="rail">
       <div>
-        <h1 class="brand-title">MediFlow HMS</h1>
-        <div class="brand-sub">Patient Intake</div>
+        <div class="brand-row">
+          <div class="med-cross">+</div>
+          <div>
+            <h1 class="brand-title">MediFlow HMS</h1>
+            <div class="brand-sub">Patient Intake</div>
+          </div>
+        </div>
 
+        <div class="rail-label">Admission Steps</div>
         <div class="rail-steps">
           <div id="s1" class="step act">1. Patient Information</div>
           <div id="s2" class="step">2. Doctor &amp; Room</div>
           <div id="s3" class="step">3. Billing</div>
           <div id="s4" class="step">4. Review &amp; Save</div>
         </div>
+
+        <div class="hosp-info">
+          <strong>Hospital Units</strong>
+          Emergency Room (ER)<br>
+          Outpatient Dept (OPD)<br>
+          Medical Wards &amp; ICU
+        </div>
       </div>
 
       <div class="rail-actions">
-        <button type="button" id="planBadge" class="btn-rail btn-plan" onclick="openPaywall()">Free Trial (0/5)</button>
+        <button type="button" id="planBadge" class="btn-rail btn-plan" onclick="openPaywall()">Free Trial (0/20)</button>
         <button type="button" class="btn-rail" onclick="openDB()">View SQL Database (<span id="cnt">0</span>)</button>
       </div>
     </div>
 
-    <!-- Right Form Area -->
+    <!-- Right Clinical Form Area -->
     <div class="work">
       <div>
         <div class="work-hdr">
           <h2 id="stepHeading">Patient Information</h2>
+          <span class="dept-tag">Hospital Intake &amp; Billing</span>
         </div>
         <div id="errBox" class="err"></div>
         <div id="wizBody"></div>
@@ -291,8 +352,8 @@
         <tr>
           <th>ID</th>
           <th>Patient Name</th>
-          <th>Diagnostics</th>
-          <th>Doctor &amp; Room</th>
+          <th>Vitals &amp; Diagnostics</th>
+          <th>Doctor &amp; Ward</th>
           <th>Schedule</th>
           <th>Total Bill</th>
           <th>Action</th>
@@ -314,7 +375,7 @@
 
     <h2 style="margin:0 0 6px; font-size:19px; color:#1e1b4b;">Upgrade to MediFlow Unlimited</h2>
     <p style="margin:0 0 14px; font-size:12.5px; color:#6b7280; line-height:1.4;">
-      You have reached the <b>5-patient free trial limit</b>. Subscribe for unlimited patient records, scheduling, and billing.
+      You have reached the <b>20-patient free trial limit</b>. Subscribe for unlimited patient records, scheduling, and billing.
     </p>
 
     <div style="display:flex; gap:10px; margin-bottom:14px;">
@@ -347,11 +408,10 @@
       </div>
     </div>
   </div>
-</div>
-<script>
+</div><script>
   var step = 1;
-  var data = { name: "", hist: "", doc: "", ward: "Outpatient Dept (OPD)", room: "", time: "", c: 0, l: 0, m: 0, r: 0 };
-  var FREE_LIMIT = 5;
+  var data = { name: "", ageSex: "", bp: "", temp: "", hist: "", doc: "", ward: "Outpatient Dept (OPD)", room: "", time: "", c: 0, l: 0, m: 0, r: 0 };
+  var FREE_LIMIT = 20;
   var selectedMonths = 1;
   var selectedPrice = 500;
 
@@ -459,14 +519,15 @@
     }
     var box = document.getElementById("wizBody");
     if (step === 1) {
-      box.innerHTML = "<label>Patient Full Name *</label><input id='inName' value='" + data.name + "' placeholder='e.g., Juan Dela Cruz'><label>Medical History / Diagnostics</label><textarea id='inHist' rows='4' placeholder='Enter symptoms, vitals, or diagnosis...'>" + data.hist + "</textarea>";
+      box.innerHTML = "<div class='grid-2'><div><label>Patient Full Name *</label><input id='inName' value='" + data.name + "' placeholder='e.g., Juan Dela Cruz'></div><div><label>Age / Sex</label><input id='inAgeSex' value='" + data.ageSex + "' placeholder='e.g., 32 / Male'></div></div><div class='grid-2'><div><label>Blood Pressure (BP)</label><input id='inBP' value='" + data.bp + "' placeholder='e.g., 120/80 mmHg'></div><div><label>Temperature</label><input id='inTemp' value='" + data.temp + "' placeholder='e.g., 36.8 °C'></div></div><label>Medical History / Diagnostics</label><textarea id='inHist' rows='3' placeholder='Enter symptoms, vitals, or diagnosis...'>" + data.hist + "</textarea>";
     } else if (step === 2) {
       box.innerHTML = "<label>Attending Doctor</label><input id='inDoc' value='" + data.doc + "' placeholder='e.g., Dr. Maria Santos'><div class='grid-2'><div><label>Hospital Ward</label><select id='inWard'><option " + (data.ward==='Emergency Room (ER)'?'selected':'') + ">Emergency Room (ER)</option><option " + (data.ward==='Outpatient Dept (OPD)'?'selected':'') + ">Outpatient Dept (OPD)</option><option " + (data.ward==='Ward A'?'selected':'') + ">Ward A</option><option " + (data.ward==='Ward B'?'selected':'') + ">Ward B</option><option " + (data.ward==='ICU'?'selected':'') + ">ICU</option></select></div><div><label>Room / Bed</label><input id='inRoom' value='" + data.room + "' placeholder='e.g., Bed 3'></div></div><label>Schedule Date &amp; Time</label><input type='datetime-local' id='inTime' value='" + data.time + "'>";
     } else if (step === 3) {
       box.innerHTML = "<div class='grid-2'><div><label>Consultation Fee (₱)</label><input type='number' id='inC' value='" + data.c + "' min='0'></div><div><label>Laboratory Screening Fee (₱)</label><input type='number' id='inL' value='" + data.l + "' min='0'></div><div><label>Pharmacy Medicine Cost (₱)</label><input type='number' id='inM' value='" + data.m + "' min='0'></div><div><label>Room Charges (₱)</label><input type='number' id='inR' value='" + data.r + "' min='0'></div></div>";
     } else if (step === 4) {
       var total = data.c + data.l + data.m + data.r;
-      box.innerHTML = "<div class='review'><strong>Patient Name:</strong> " + data.name + "<br><strong>Diagnostics:</strong> " + (data.hist || "None") + "<br><strong>Attending Doctor:</strong> " + (data.doc || "Unassigned") + "<br><strong>Ward / Room:</strong> " + data.ward + (data.room ? " - " + data.room : "") + "<br><strong>Schedule:</strong> " + (data.time || "Not Set") + "<br><hr style='border:0; border-top:1px solid #ddd6fe; margin:10px 0;'><strong style='color:#5b21b6; font-size:15px;'>Grand Total Bill: ₱" + total.toFixed(2) + "</strong></div>";
+      var notes = (data.ageSex ? "(" + data.ageSex + ") " : "") + (data.bp ? "[BP: " + data.bp + "] " : "") + (data.temp ? "[Temp: " + data.temp + "] " : "") + (data.hist || "None");
+      box.innerHTML = "<div class='review'><strong>Patient Name:</strong> " + data.name + "<br><strong>Vitals &amp; Diagnostics:</strong> " + notes + "<br><strong>Attending Doctor:</strong> " + (data.doc || "Unassigned") + "<br><strong>Ward / Room:</strong> " + data.ward + (data.room ? " - " + data.room : "") + "<br><strong>Schedule:</strong> " + (data.time || "Not Set") + "<br><hr style='border:0; border-top:1px solid #ddd6fe; margin:10px 0;'><strong style='color:#5b21b6; font-size:15px;'>Grand Total Bill: ₱" + total.toFixed(2) + "</strong></div>";
     }
     document.getElementById("btnBack").style.visibility = step === 1 ? "hidden" : "visible";
     var next = document.getElementById("btnNext");
@@ -477,6 +538,9 @@
   function move(dir) {
     if (step === 1) {
       data.name = document.getElementById("inName").value.trim();
+      data.ageSex = document.getElementById("inAgeSex").value.trim();
+      data.bp = document.getElementById("inBP").value.trim();
+      data.temp = document.getElementById("inTemp").value.trim();
       data.hist = document.getElementById("inHist").value.trim();
       if (dir > 0 && !data.name) {
         var err = document.getElementById("errBox");
@@ -496,29 +560,11 @@
       data.r = Number(document.getElementById("inR").value) || 0;
     } else if (step === 4 && dir > 0) {
       if (!checkSubscription(SQL_DB.getRows().length)) return;
+      var combinedHist = (data.ageSex ? "(" + data.ageSex + ") " : "") + (data.bp ? "[BP: " + data.bp + "] " : "") + (data.temp ? "[Temp: " + data.temp + "] " : "") + (data.hist || "None");
       var combinedRoom = data.ward + (data.room ? " - " + data.room : "");
       SQL_DB.query("INSERT INTO patients", {
-        name: data.name, hist: data.hist || "None", doc: data.doc || "Unassigned", room: combinedRoom, time: data.time || "Not Set", bill: data.c + data.l + data.m + data.r
+        name: data.name, hist: combinedHist, doc: data.doc || "Unassigned", room: combinedRoom, time: data.time || "Not Set", bill: data.c + data.l + data.m + data.r
       });
-      data = { name: "", hist: "", doc: "", ward: "Outpatient Dept (OPD)", room: "", time: "", c: 0, l: 0, m: 0, r: 0 };
-      step = 1;
-      render();
-      openDB();
-      return;
-    }
-    step += dir;
-    render();
-  }
-
-  function openDB() {
-    var recs = SQL_DB.query("SELECT"), rows = "";
-    for (var i = 0; i < recs.length; i++) {
-      var x = recs[i];
-      rows += "<tr><td><b>#" + x.id + "</b></td><td><b>" + x.name + "</b></td><td>" + x.hist + "</td><td>" + x.doc + " (" + x.room + ")</td><td>" + x.time + "</td><td style='color:#5b21b6;font-weight:600;'>₱" + Number(x.bill).toFixed(2) + "</td><td><button type='button' class='btn' style='background:#dc2626;padding:4px 8px;font-size:11.5px;' onclick='delRec(" + x.id + ")'>Delete</button></td></tr>";
-    }
-    document.getElementById("tb").innerHTML = rows || "<tr><td colspan='7' style='text-align:center;padding:24px;color:#6b7280;'>No records saved yet.</td></tr>";
-    document.getElementById("dbModal").style.display = "flex";
-  }
   function delRec(id) {
     if (!confirm("Delete record #" + id + " from SQL?")) return;
     SQL_DB.query("DELETE FROM PATIENTS WHERE ID", { id: id });
@@ -560,3 +606,4 @@
 </script>
 </body>
 </html>
+
