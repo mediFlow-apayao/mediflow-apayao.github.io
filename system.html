@@ -3,332 +3,398 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MediFlow HMS</title>
+  <title>MediFlow HIS — Hospital Information System</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { 
-      margin: 0; 
-      padding: 24px 16px; 
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #ccfbf1 100%); 
-      min-height: 100vh;
-      color: #0f172a; 
-    }
-    .app { max-width: 860px; margin: auto; }
-    
-    #banner { 
-      background: rgba(255, 255, 255, 0.9); 
-      backdrop-filter: blur(8px);
-      color: #0f766e; 
-      padding: 10px 18px; 
-      border-radius: 12px; 
-      margin-bottom: 16px; 
-      font-size: 12.5px; 
-      font-weight: 700;
-      border: 1px solid #bae6fd;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.06);
-      display: flex; 
-      justify-content: space-between; 
-      align-items: center;
-    }
-    .status-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      background: #10b981;
-      border-radius: 50%;
-      margin-right: 6px;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
-    }
+    * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; display: flex; min-height: 100vh; }
 
-    .hdr { 
-      background: linear-gradient(135deg, #0369a1 0%, #0d9488 100%); 
-      color: #fff; 
-      padding: 20px 24px; 
-      border-radius: 16px; 
-      margin-bottom: 20px; 
-      display: flex; 
-      justify-content: space-between; 
-      align-items: center; 
-      flex-wrap: wrap; 
-      gap: 12px; 
-      box-shadow: 0 10px 25px -5px rgba(3, 105, 161, 0.35);
+    /* Left Hospital Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 16px;
+      flex-shrink: 0;
     }
-    .hdr-title-wrap { display: flex; align-items: center; gap: 12px; }
-    .med-icon {
-      width: 42px;
-      height: 42px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 12px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 20px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      background: #0284c7;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
+      color: #fff;
     }
-    .hdr h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
-    .hdr-sub { font-size: 12px; color: #e0f2fe; font-weight: 500; margin-top: 2px; }
-    .hdr-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    
-    .btn-db { 
-      background: rgba(255, 255, 255, 0.16); 
-      color: #fff; 
-      border: 1px solid rgba(255, 255, 255, 0.35); 
-      padding: 9px 15px; 
-      border-radius: 10px; 
-      cursor: pointer; 
-      font-weight: 700; 
-      font-size: 13px; 
-      transition: 0.2s;
-    }
-    .btn-db:hover { background: rgba(255, 255, 255, 0.28); }
-    
-    .btn-plan { 
-      background: #fff; 
-      color: #0369a1; 
-      border: none; 
-      padding: 9px 14px; 
-      border-radius: 10px; 
-      cursor: pointer; 
-      font-weight: 800; 
-      font-size: 12.5px; 
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      transition: 0.2s;
-    }
-    .btn-plan:hover { transform: translateY(-1px); background: #f0f9ff; }
-    .btn-plan.pro { background: #10b981; color: #fff; cursor: default; }
+    .brand-name { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand-loc { font-size: 11px; color: #94a3b8; margin-top: 2px; }
 
-    .wiz-card { 
-      background: #ffffff; 
-      padding: 28px; 
-      border-radius: 20px; 
-      box-shadow: 0 15px 35px -5px rgba(3, 105, 161, 0.12); 
-      border: 1px solid #bae6fd;
+    .nav-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: #64748b; letter-spacing: 0.8px; margin: 10px 8px 8px; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 4px;
+      transition: 0.15s;
     }
+    .nav-item:hover { background: #1e293b; color: #fff; }
+    .nav-item.active { background: #0284c7; color: #fff; }
 
-    .steps { 
-      display: flex; 
-      gap: 8px; 
-      margin-bottom: 24px; 
-      background: #f0f9ff; 
-      padding: 6px; 
-      border-radius: 12px; 
-      border: 1px solid #e0f2fe;
+    .sidebar-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid #1e293b; }
+    .sql-pill {
+      background: #1e293b;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
     }
-    .step { 
-      flex: 1; 
-      text-align: center; 
-      padding: 10px 8px; 
-      font-size: 12.5px; 
-      font-weight: 700; 
-      border-radius: 9px; 
-      color: #0369a1; 
-      opacity: 0.65;
-      transition: 0.25s;
-    }
-    .step.act { 
-      background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%); 
-      color: #fff; 
-      opacity: 1;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
-    }
-    .step.done { 
-      background: #ccfbf1; 
-      color: #0f766e; 
-      opacity: 1;
-    }
+    .dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; }
 
-    label { display: block; margin: 14px 0 6px; font-weight: 700; font-size: 13px; color: #1e293b; }
-    input, textarea { 
-      width: 100%; 
-      padding: 12px 14px; 
-      margin-bottom: 12px; 
-      border: 1.5px solid #e2e8f0; 
-      background: #f8fafc;
-      border-radius: 10px; 
-      font-size: 14px; 
-      color: #0f172a;
-      transition: 0.2s;
-    }
-    input:focus, textarea:focus {
-      outline: none;
+    /* Main Hospital Workspace */
+    .main { flex: 1; display: flex; flex-direction: column; overflow-x: hidden; }
+    .topbar {
       background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .topbar-title { font-size: 17px; font-weight: 700; color: #0f172a; }
+    .topbar-sub { font-size: 12px; color: #64748b; }
+    .topbar-actions { display: flex; gap: 10px; align-items: center; }
+
+    .btn-plan {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-plan.pro { background: #d1fae5; color: #065f46; border-color: #a7f3d0; cursor: default; }
+
+    .btn-db {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-db:hover { background: #1e293b; }
+
+    .content { padding: 24px 28px; max-width: 1050px; width: 100%; margin: 0 auto; }
+
+    /* Hospital Quick Stats Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      border-left: 4px solid #0284c7;
+    }
+    .stat-label { font-size: 11.5px; font-weight: 600; color: #64748b; text-transform: uppercase; }
+    .stat-val { font-size: 20px; font-weight: 800; color: #0f172a; margin-top: 4px; }
+
+    /* Clinical Form Card */
+    .emr-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    .steps {
+      display: flex;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .step {
+      flex: 1;
+      padding: 14px 10px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #64748b;
+      border-bottom: 3px solid transparent;
+    }
+    .step.act {
+      color: #0284c7;
+      background: #ffffff;
+      border-bottom-color: #0284c7;
+    }
+    .step.done {
+      color: #059669;
+      border-bottom-color: #10b981;
+    }
+
+    .form-body { padding: 24px 28px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: block; margin: 12px 0 6px; font-weight: 600; font-size: 12.5px; color: #334155; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #0f172a;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
       border-color: #0284c7;
-      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
     }
 
-    .nav { display: flex; justify-content: space-between; margin-top: 24px; padding-top: 18px; border-top: 1px solid #e0f2fe; }
-    .btn { 
-      padding: 11px 22px; 
-      border: none; 
-      border-radius: 10px; 
-      color: #fff; 
-      font-weight: 700; 
-      cursor: pointer; 
-      font-size: 14px; 
-      transition: 0.2s;
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 28px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
     }
-    .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
-    
-    .err { 
-      background: #fef2f2; 
-      color: #b91c1c; 
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+    .err {
+      background: #fef2f2;
+      color: #b91c1c;
       border: 1px solid #fecaca;
-      padding: 12px 14px; 
-      border-radius: 10px; 
-      font-size: 13px; 
-      font-weight: 700; 
-      margin-bottom: 14px; 
-      display: none; 
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
     }
-    .review { 
-      background: #f0f9ff; 
-      border: 1px solid #bae6fd; 
-      padding: 18px; 
-      border-radius: 12px; 
-      line-height: 1.8; 
-      font-size: 14px; 
+    .review {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 18px;
+      border-radius: 10px;
+      line-height: 1.8;
+      font-size: 13.5px;
     }
 
-    .modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); z-index: 999; justify-content: center; align-items: center; }
-    .mbox { background: #fff; padding: 26px; border-radius: 18px; width: 92%; max-width: 880px; max-height: 85vh; overflow-y: auto; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 16px; }
-    th { background: #f0f9ff; color: #0369a1; font-weight: 700; padding: 12px 10px; border-bottom: 2px solid #bae6fd; text-align: left; }
-    td { padding: 11px 10px; border-bottom: 1px solid #f1f5f9; text-align: left; }
-    tr:hover td { background: #f8fafc; }
+    /* Modals & Tables */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 999; justify-content: center; align-items: center; }
+    .mbox { background: #fff; padding: 24px; border-radius: 14px; width: 94%; max-width: 920px; max-height: 85vh; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 14px; }
+    th { background: #f1f5f9; color: #334155; font-weight: 700; padding: 10px; border-bottom: 2px solid #cbd5e1; text-align: left; }
+    td { padding: 10px; border-bottom: 1px solid #e2e8f0; }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
-<div class="app">
-  <div id="banner">
-    <span><span class="status-dot"></span>Hospital System Status: SQL Database Ready!</span>
-    <span>🏥 Flora, Apayao HMS</span>
-  </div>
-
-  <div class="hdr">
-    <div class="hdr-title-wrap">
-      <div class="med-icon">✚</div>
+  <!-- Left Hospital Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">H+</div>
       <div>
-        <h1>MediFlow HMS</h1>
-        <div class="hdr-sub">Hospital Patient Intake &amp; Clinical Records</div>
-      </div>
-    </div>
-    <div class="hdr-actions">
-      <button type="button" id="planBadge" class="btn-plan" onclick="openPaywall()">Free Trial (0/20)</button>
-      <button type="button" class="btn-db" onclick="openDB()">View SQL Database (<span id="cnt">0</span>)</button>
-    </div>
-  </div>
-
-  <div class="wiz-card">
-    <div class="steps">
-      <div id="s1" class="step act">1. Patient Info</div>
-      <div id="s2" class="step">2. Doctor &amp; Ward</div>
-      <div id="s3" class="step">3. Hospital Billing</div>
-      <div id="s4" class="step">4. Review &amp; Admit</div>
-    </div>
-
-    <div id="errBox" class="err"></div>
-    <div id="wizBody"></div>
-
-    <div class="nav">
-      <button type="button" id="btnBack" class="btn" style="background:#64748b;" onclick="move(-1)">&larr; Previous</button>
-      <button type="button" id="btnNext" class="btn" style="background:linear-gradient(135deg, #0284c7 0%, #0d9488 100%); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);" onclick="move(1)">Next Step &rarr;</button>
-    </div>
-  </div>
-</div>
-
-<div id="dbModal" class="modal">
-  <div class="mbox">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-      <h2 style="margin:0; color:#0369a1; font-size:19px;">🏥 Hospital Patient Records Database</h2>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn" style="background:#0d9488; padding:8px 14px; font-size:12px;" onclick="exportSQL()">Export .SQL</button>
-        <label class="btn" style="background:#0284c7; padding:8px 14px; font-size:12px; margin:0; cursor:pointer;">
-          Import .SQL <input type="file" accept=".sql" style="display:none;" onchange="importSQL(event)">
-        </label>
-        <button type="button" class="btn" style="background:#64748b; padding:8px 14px; font-size:12px;" onclick="document.getElementById('dbModal').style.display='none'">Close</button>
-      </div>
-    </div>
-    <table>
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Patient Name</th>
-          <th>Diagnostics</th>
-          <th>Doctor &amp; Ward</th>
-          <th>Schedule</th>
-          <th>Total Bill</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="tb"></tbody>
-    </table>
-  </div>
-</div>
-
-<div id="subscriptionModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); backdrop-filter:blur(4px); align-items:center; justify-content:center; z-index:9999;">
-  <div style="background:#ffffff; border-radius:20px; padding:28px 24px; width:92%; max-width:430px; box-shadow:0 25px 50px -12px rgba(3,105,161,0.25); border:1px solid #bae6fd; position:relative; text-align:center;">
-    
-    <button type="button" onclick="document.getElementById('subscriptionModal').style.display='none'" style="position:absolute; top:14px; right:16px; background:#f0f9ff; border:none; width:30px; height:30px; border-radius:50%; font-size:18px; color:#0369a1; cursor:pointer; display:flex; align-items:center; justify-content:center;">&times;</button>
-
-    <span style="display:inline-block; background:#e0f2fe; color:#0369a1; font-size:11px; font-weight:800; padding:5px 12px; border-radius:999px; letter-spacing:0.5px; margin-bottom:12px;">
-      HOSPITAL LICENSE REQUIRED
-    </span>
-
-    <h2 style="margin:0 0 6px; font-size:21px; font-weight:800; color:#0f172a;">Upgrade to MediFlow Unlimited</h2>
-    <p style="margin:0 0 18px; font-size:13px; color:#64748b; line-height:1.5;">
-      You have reached the <b>20-patient free trial limit</b>. Subscribe for unlimited patient admissions, ward tracking, and automated hospital billing.
-    </p>
-
-    <div style="display:flex; gap:12px; margin-bottom:16px;">
-      <div id="plan1Btn" onclick="selectPlan(1, 500)" style="flex:1; border:2px solid #0284c7; background:#f0f9ff; border-radius:14px; padding:14px 8px; cursor:pointer; text-align:center; transition:0.2s;">
-        <div style="font-weight:700; color:#1e293b; font-size:13px;">1 Month</div>
-        <div style="color:#0369a1; font-weight:800; font-size:20px; margin:4px 0;">₱500</div>
-        <div style="font-size:11px; color:#64748b; font-weight:500;">Clinic / Ward Plan</div>
-      </div>
-
-      <div id="plan2Btn" onclick="selectPlan(2, 1000)" style="flex:1; border:2px solid #e2e8f0; background:#ffffff; border-radius:14px; padding:14px 8px; cursor:pointer; text-align:center; position:relative; transition:0.2s;">
-        <span style="position:absolute; top:-10px; right:8px; background:linear-gradient(135deg, #0d9488 0%, #059669 100%); color:#ffffff; font-size:9.5px; font-weight:800; padding:3px 8px; border-radius:999px; box-shadow:0 2px 6px rgba(13,148,136,0.3);">BEST VALUE</span>
-        <div style="font-weight:700; color:#1e293b; font-size:13px;">2 Months</div>
-        <div style="color:#0369a1; font-weight:800; font-size:20px; margin:4px 0;">₱1,000</div>
-        <div style="font-size:11px; color:#0d9488; font-weight:700;">₱500 / month</div>
+        <div class="brand-name">MediFlow HIS</div>
+        <div class="brand-loc">Flora, Apayao District</div>
       </div>
     </div>
 
-    <div style="display:flex; justify-content:center; gap:14px; font-size:11.5px; color:#0369a1; font-weight:700; margin-bottom:16px; background:#f0f9ff; padding:8px; border-radius:10px;">
-      <span>✓ Unlimited Patients</span>
-      <span>✓ SQL Export</span>
-      <span>✓ Local Support</span>
+    <div class="nav-label">Hospital Modules</div>
+    <button type="button" class="nav-item active" onclick="step=1; render();">🩺 Patient Admission</button>
+    <button type="button" class="nav-item" onclick="openDB()">📋 Inpatient Registry</button>
+    <button type="button" class="nav-item" onclick="exportSQL()">💾 Backup SQL Records</button>
+    <button type="button" class="nav-item" onclick="openPaywall()">🏥 Hospital License</button>
+
+    <div class="sidebar-footer">
+      <div class="sql-pill">
+        <span class="dot"></span>
+        <span>HL7 / SQL Engine Active</span>
+      </div>
+      <div style="font-size:11px; color:#64748b; padding:0 4px;">Department of Health Standard EMR Layout</div>
     </div>
+  </aside>
 
-    <button type="button" id="showGcashBtn" onclick="toggleGCashBox()" style="width:100%; padding:13px; background:#007dfe; color:#ffffff; border:none; border-radius:12px; font-weight:800; font-size:14px; cursor:pointer; margin-bottom:6px; box-shadow:0 4px 14px rgba(0,125,254,0.35);">
-      Pay ₱500 via GCash &rarr;
-    </button>
+  <!-- Main Workspace -->
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title">Emergency &amp; Outpatient Admission Desk</div>
+        <div class="topbar-sub">Electronic Medical Record (EMR) &amp; Ward Assignment</div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="planBadge" class="btn-plan" onclick="openPaywall()">Free Trial (0/20)</button>
+        <button type="button" class="btn-db" onclick="openDB()">Patient Records (<span id="cnt">0</span>)</button>
+      </div>
+    </header>
 
-    <div id="gcashBox" style="display:none; background:#f8fafc; border:1.5px solid #bfdbfe; border-radius:14px; padding:16px; text-align:center; font-size:13px;">
-      <strong style="color:#1d4ed8; font-size:13.5px;">1. Scan GCash QR or Send Payment To:</strong><br>
-      <img src="gcash-qr.png" alt="GCash QR Code" style="width:150px; height:150px; object-fit:contain; margin:10px auto; display:block; border-radius:10px; border:1px solid #cbd5e1; background:#fff;" onerror="this.style.display='none'">
-      <div style="margin-top:4px;">Account Name: <b>Jessabel Villalon</b></div>
-      <div>GCash Number: <b>0907-020-1695</b></div>
-      <div id="displayAmount" style="color:#0d9488; font-weight:800; margin-top:8px; font-size:14px;">Amount to Pay: ₱500.00 (1 Month)</div>
-      
-      <hr style="border:0; border-top:1px solid #cbd5e1; margin:12px 0;">
-      
-      <strong style="color:#1d4ed8; font-size:12.5px;">2. Enter 13-Digit GCash Reference No. to Unlock:</strong>
-      <div style="display:flex; gap:8px; justify-content:center; margin-top:10px;">
-        <input type="text" id="gcashRefInput" maxlength="13" placeholder="e.g. 0012345678901" style="padding:10px; margin:0; border:1.5px solid #cbd5e1; border-radius:8px; width:65%; font-size:13px;">
-        <button type="button" onclick="verifyGCashPayment()" style="width:35%; background:#0d9488; color:#fff; border:none; border-radius:8px; font-weight:800; font-size:13px; cursor:pointer;">Verify</button>
+    <div class="content">
+      <!-- Hospital Live Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Admitted</div>
+          <div class="stat-val" id="statPatients">0</div>
+        </div>
+        <div class="stat-card" style="border-left-color:#0d9488;">
+          <div class="stat-label">Available Wards</div>
+          <div class="stat-val">ER / OPD / Ward A-B</div>
+        </div>
+        <div class="stat-card" style="border-left-color:#6366f1;">
+          <div class="stat-label">Duty Shift</div>
+          <div class="stat-val">24/7 Active</div>
+        </div>
+      </div>
+
+      <!-- EMR Form Card -->
+      <div class="emr-card">
+        <div class="steps">
+          <div id="s1" class="step act">1. Patient &amp; Vitals</div>
+          <div id="s2" class="step">2. Physician &amp; Ward</div>
+          <div id="s3" class="step">3. Hospital Billing</div>
+          <div id="s4" class="step">4. Admission Summary</div>
+        </div>
+
+        <div class="form-body">
+          <div id="errBox" class="err"></div>
+          <div id="wizBody"></div>
+        </div>
+
+        <div class="nav-bar">
+          <button type="button" id="btnBack" class="btn" style="background:#64748b;" onclick="move(-1)">&larr; Previous</button>
+          <button type="button" id="btnNext" class="btn" style="background:#0284c7;" onclick="move(1)">Next Step &rarr;</button>
+        </div>
       </div>
     </div>
   </div>
-</div>
+
+  <!-- Hospital SQL Database Modal -->
+  <div id="dbModal" class="modal">
+    <div class="mbox">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="margin:0; color:#0f172a; font-size:18px;">🏥 Hospital Inpatient &amp; OPD SQL Registry</h2>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn" style="background:#0d9488; padding:7px 13px; font-size:12px;" onclick="exportSQL()">Export .SQL</button>
+          <label class="btn" style="background:#0284c7; padding:7px 13px; font-size:12px; margin:0; cursor:pointer;">
+            Import .SQL <input type="file" accept=".sql" style="display:none;" onchange="importSQL(event)">
+          </label>
+          <button type="button" class="btn" style="background:#64748b; padding:7px 13px; font-size:12px;" onclick="document.getElementById('dbModal').style.display='none'">Close</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Case #</th>
+            <th>Patient Name</th>
+            <th>Vitals &amp; Chief Complaint</th>
+            <th>Attending MD &amp; Ward</th>
+            <th>Admission Date</th>
+            <th>Hospital Bill</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Subscription Modal -->
+  <div id="subscriptionModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.7); align-items:center; justify-content:center; z-index:9999;">
+    <div style="background:#ffffff; border-radius:16px; padding:26px 24px; width:92%; max-width:430px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.3); position:relative; text-align:center;">
+      <button type="button" onclick="document.getElementById('subscriptionModal').style.display='none'" style="position:absolute; top:14px; right:16px; background:#f1f5f9; border:none; width:28px; height:28px; border-radius:50%; font-size:16px; color:#475569; cursor:pointer;">&times;</button>
+
+      <span style="display:inline-block; background:#e0f2fe; color:#0369a1; font-size:10.5px; font-weight:800; padding:4px 10px; border-radius:999px; margin-bottom:10px;">
+        HOSPITAL LICENSE REQUIRED
+      </span>
+
+      <h2 style="margin:0 0 6px; font-size:20px; color:#0f172a;">Upgrade to MediFlow HIS Pro</h2>
+      <p style="margin:0 0 16px; font-size:12.5px; color:#64748b; line-height:1.5;">
+        You have reached the <b>20-patient free trial limit</b>. Activate unlimited hospital admissions, ward management, and SQL backups.
+      </p>
+
+      <div style="display:flex; gap:10px; margin-bottom:14px;">
+        <div id="plan1Btn" onclick="selectPlan(1, 500)" style="flex:1; border:2px solid #0284c7; background:#f0f9ff; border-radius:12px; padding:12px 8px; cursor:pointer;">
+          <div style="font-weight:700; font-size:13px;">1 Month</div>
+          <div style="color:#0369a1; font-weight:800; font-size:19px; margin:3px 0;">₱500</div>
+          <div style="font-size:11px; color:#64748b;">Clinic / RHU Plan</div>
+        </div>
+
+        <div id="plan2Btn" onclick="selectPlan(2, 1000)" style="flex:1; border:2px solid #e2e8f0; background:#ffffff; border-radius:12px; padding:12px 8px; cursor:pointer; position:relative;">
+          <span style="position:absolute; top:-9px; right:8px; background:#0d9488; color:#fff; font-size:9px; font-weight:800; padding:2px 7px; border-radius:999px;">2 MONTHS</span>
+          <div style="font-weight:700; font-size:13px;">2 Months</div>
+          <div style="color:#0369a1; font-weight:800; font-size:19px; margin:3px 0;">₱1,000</div>
+          <div style="font-size:11px; color:#0d9488; font-weight:700;">₱500 / month</div>
+        </div>
+      </div>
+
+      <button type="button" id="showGcashBtn" onclick="toggleGCashBox()" style="width:100%; padding:12px; background:#007dfe; color:#fff; border:none; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer;">
+        Pay ₱500 via GCash &rarr;
+      </button>
+
+      <div id="gcashBox" style="display:none; background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin-top:10px; font-size:13px;">
+        <strong style="color:#1d4ed8;">1. Send GCash Payment To:</strong><br>
+        <img src="gcash-qr.png" alt="GCash QR Code" style="width:140px; height:140px; object-fit:contain; margin:8px auto; display:block; border-radius:8px; border:1px solid #cbd5e1;" onerror="this.style.display='none'">
+        <div>Account: <b>Jessabel Villalon</b> | <b>0907-020-1695</b></div>
+        <div id="displayAmount" style="color:#0d9488; font-weight:800; margin:6px 0;">Amount to Pay: ₱500.00 (1 Month)</div>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <input type="text" id="gcashRefInput" maxlength="13" placeholder="13-Digit GCash Ref No." style="padding:9px; margin:0; width:65%;">
+          <button type="button" onclick="verifyGCashPayment()" style="width:35%; background:#0d9488; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer;">Verify</button>
+        </div>
+      </div>
+    </div>
+  </div>
 <script>
   var step = 1;
-  var data = { name: "", hist: "", doc: "", room: "", time: "", c: 0, l: 0, m: 0, r: 0 };
+  var data = { name: "", bp: "", temp: "", hist: "", doc: "", ward: "Emergency Room (ER)", room: "", time: "", c: 0, l: 0, m: 0, r: 0 };
   var FREE_LIMIT = 20;
   var selectedMonths = 1;
   var selectedPrice = 500;
@@ -336,13 +402,10 @@
   function selectPlan(months, price) {
     selectedMonths = months;
     selectedPrice = price;
-
     document.getElementById('plan1Btn').style.borderColor = months === 1 ? '#0284c7' : '#e2e8f0';
     document.getElementById('plan1Btn').style.background = months === 1 ? '#f0f9ff' : '#ffffff';
-
     document.getElementById('plan2Btn').style.borderColor = months === 2 ? '#0284c7' : '#e2e8f0';
     document.getElementById('plan2Btn').style.background = months === 2 ? '#f0f9ff' : '#ffffff';
-
     var label = months === 1 ? '1 Month' : '2 Months';
     document.getElementById('showGcashBtn').innerHTML = 'Pay ₱' + price.toLocaleString() + ' via GCash &rarr;';
     document.getElementById('displayAmount').innerText = 'Amount to Pay: ₱' + price.toLocaleString() + '.00 (' + label + ')';
@@ -355,26 +418,16 @@
 
   function verifyGCashPayment() {
     var refNo = document.getElementById('gcashRefInput').value.trim();
-
     if (!/^\d{13}$/.test(refNo)) {
       alert("Please enter a valid 13-digit GCash Reference Number.");
       return;
     }
-
-    var daysToAdd = selectedMonths * 30;
     var expiryDate = new Date();
-    expiryDate.setDate(expiryDate.getDate() + daysToAdd);
-
-    var subscriptionData = {
-      isPro: true,
-      planMonths: selectedMonths,
-      amountPaid: selectedPrice,
-      gcashRef: refNo,
-      expiresAt: expiryDate.toISOString()
-    };
-    localStorage.setItem('mediflow_subscription', JSON.stringify(subscriptionData));
-
-    alert('Payment verified! MediFlow Pro Unlimited is now active for ' + selectedMonths + (selectedMonths === 1 ? ' month.' : ' months.'));
+    expiryDate.setDate(expiryDate.getDate() + (selectedMonths * 30));
+    localStorage.setItem('mediflow_subscription', JSON.stringify({
+      isPro: true, planMonths: selectedMonths, amountPaid: selectedPrice, gcashRef: refNo, expiresAt: expiryDate.toISOString()
+    }));
+    alert('License Activated! MediFlow HIS Unlimited is active for ' + selectedMonths + (selectedMonths === 1 ? ' month.' : ' months.'));
     document.getElementById('subscriptionModal').style.display = 'none';
     updatePlanBadge(SQL_DB.getRows().length);
   }
@@ -390,15 +443,15 @@
     var saved = localStorage.getItem('mediflow_subscription');
     if (!saved) return 0;
     var sub = JSON.parse(saved);
-    var diff = new Date(sub.expiresAt) - new Date();
-    return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+    return Math.max(0, Math.ceil((new Date(sub.expiresAt) - new Date()) / (1000 * 60 * 60 * 24)));
   }
 
   function updatePlanBadge(count) {
     var badge = document.getElementById("planBadge");
+    if (document.getElementById("statPatients")) document.getElementById("statPatients").innerText = count;
     if (!badge) return;
     if (isProUser()) {
-      badge.innerText = "★ PRO UNLIMITED (" + getRemainingDays() + "d left)";
+      badge.innerText = "★ HOSPITAL PRO (" + getRemainingDays() + "d left)";
       badge.className = "btn-plan pro";
       badge.onclick = null;
     } else {
@@ -417,18 +470,13 @@
   }
 
   function checkSubscription(currentPatientCount) {
-    if (!isProUser() && currentPatientCount >= FREE_LIMIT) {
-      openPaywall();
-      return false;
-    }
+    if (!isProUser() && currentPatientCount >= FREE_LIMIT) { openPaywall(); return false; }
     return true;
   }
 
   var SQL_DB = {
     schema: "CREATE TABLE IF NOT EXISTS patients (id INT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(255), hist TEXT, doc VARCHAR(255), room VARCHAR(255), time VARCHAR(100), bill DECIMAL(10,2));",
-    getRows: function() {
-      return JSON.parse(localStorage.getItem("mf_sql_patients") || "[]");
-    },
+    getRows: function() { return JSON.parse(localStorage.getItem("mf_sql_patients") || "[]"); },
     saveRows: function(rows) {
       localStorage.setItem("mf_sql_patients", JSON.stringify(rows));
       document.getElementById("cnt").innerText = rows.length;
@@ -437,9 +485,7 @@
     query: function(sql, params) {
       var rows = this.getRows();
       var upper = sql.trim().toUpperCase();
-      if (upper.indexOf("SELECT") === 0) {
-        return rows.slice().sort(function(a, b) { return b.id - a.id; });
-      }
+      if (upper.indexOf("SELECT") === 0) return rows.slice().sort(function(a, b) { return b.id - a.id; });
       if (upper.indexOf("INSERT INTO PATIENTS") === 0) {
         var maxId = rows.reduce(function(max, item) { return item.id > max ? item.id : max; }, 0);
         rows.push({ id: maxId + 1, name: params.name, hist: params.hist, doc: params.doc, room: params.room, time: params.time, bill: params.bill });
@@ -447,8 +493,7 @@
         return true;
       }
       if (upper.indexOf("DELETE FROM PATIENTS WHERE ID") === 0) {
-        rows = rows.filter(function(item) { return item.id !== params.id; });
-        this.saveRows(rows);
+        this.saveRows(rows.filter(function(item) { return item.id !== params.id; }));
         return true;
       }
     }
@@ -461,33 +506,37 @@
     }
     var box = document.getElementById("wizBody");
     if (step === 1) {
-      box.innerHTML = "<label>Patient Full Name *</label><input id='inName' value='" + data.name + "' placeholder='e.g., Juan Dela Cruz'><label>Clinical History / Vital Signs &amp; Diagnostics</label><textarea id='inHist' rows='4' placeholder='Enter symptoms, BP, temperature, or initial diagnosis...'>" + data.hist + "</textarea>";
+      box.innerHTML = "<label>Patient Full Name *</label><input id='inName' value='" + data.name + "' placeholder='e.g., Juan Dela Cruz'><div class='grid-2'><div><label>Blood Pressure (BP)</label><input id='inBP' value='" + data.bp + "' placeholder='e.g., 120/80 mmHg'></div><div><label>Body Temperature</label><input id='inTemp' value='" + data.temp + "' placeholder='e.g., 36.8 °C'></div></div><label>Chief Complaint &amp; Initial Diagnosis</label><textarea id='inHist' rows='3' placeholder='Enter symptoms, medical history, or triage notes...'>" + data.hist + "</textarea>";
     } else if (step === 2) {
-      box.innerHTML = "<label>Attending Physician</label><input id='inDoc' value='" + data.doc + "' placeholder='e.g., Dr. Maria Santos, MD'><label>Hospital Ward / Room &amp; Bed</label><input id='inRoom' value='" + data.room + "' placeholder='e.g., Medical Ward A - Bed 3'><label>Admission / Schedule Date &amp; Time</label><input type='datetime-local' id='inTime' value='" + data.time + "'>";
+      box.innerHTML = "<label>Attending Physician (MD)</label><input id='inDoc' value='" + data.doc + "' placeholder='e.g., Dr. Maria Santos, MD'><div class='grid-2'><div><label>Hospital Department / Ward</label><select id='inWard'><option " + (data.ward==='Emergency Room (ER)'?'selected':'') + ">Emergency Room (ER)</option><option " + (data.ward==='Outpatient Dept (OPD)'?'selected':'') + ">Outpatient Dept (OPD)</option><option " + (data.ward==='General Medical Ward'?'selected':'') + ">General Medical Ward</option><option " + (data.ward==='Pediatric / OB-GYN Ward'?'selected':'') + ">Pediatric / OB-GYN Ward</option><option " + (data.ward==='ICU / Isolation'?'selected':'') + ">ICU / Isolation</option></select></div><div><label>Room &amp; Bed Number</label><input id='inRoom' value='" + data.room + "' placeholder='e.g., Bed 04'></div></div><label>Admission Date &amp; Time</label><input type='datetime-local' id='inTime' value='" + data.time + "'>";
     } else if (step === 3) {
-      box.innerHTML = "<label>Doctor Consultation Fee (₱)</label><input type='number' id='inC' value='" + data.c + "' min='0'><label>Laboratory &amp; Diagnostic Fee (₱)</label><input type='number' id='inL' value='" + data.l + "' min='0'><label>Hospital Pharmacy / Medications (₱)</label><input type='number' id='inM' value='" + data.m + "' min='0'><label>Ward / Room Charges (₱)</label><input type='number' id='inR' value='" + data.r + "' min='0'>";
+      box.innerHTML = "<div class='grid-2'><div><label>Physician Consultation Fee (₱)</label><input type='number' id='inC' value='" + data.c + "' min='0'></div><div><label>Laboratory &amp; X-Ray Fee (₱)</label><input type='number' id='inL' value='" + data.l + "' min='0'></div><div><label>Hospital Pharmacy / Meds (₱)</label><input type='number' id='inM' value='" + data.m + "' min='0'></div><div><label>Ward / Room Charges (₱)</label><input type='number' id='inR' value='" + data.r + "' min='0'></div></div>";
     } else if (step === 4) {
       var total = data.c + data.l + data.m + data.r;
-      box.innerHTML = "<div class='review'><strong>Patient Name:</strong> " + data.name + "<br><strong>Clinical Diagnostics:</strong> " + (data.hist || "None") + "<br><strong>Attending Physician:</strong> " + (data.doc || "Unassigned") + "<br><strong>Ward / Room:</strong> " + (data.room || "N/A") + "<br><strong>Schedule:</strong> " + (data.time || "Not Set") + "<br><hr style='border:0; border-top:1px solid #bae6fd; margin:10px 0;'><strong style='color:#0369a1;font-size:17px;'>Total Hospital Bill: ₱" + total.toFixed(2) + "</strong></div>";
+      var fullNotes = (data.bp ? "[BP: " + data.bp + "] " : "") + (data.temp ? "[Temp: " + data.temp + "] " : "") + (data.hist || "None");
+      box.innerHTML = "<div class='review'><strong>Patient Name:</strong> " + data.name + "<br><strong>Vitals &amp; Diagnosis:</strong> " + fullNotes + "<br><strong>Attending MD:</strong> " + (data.doc || "Unassigned") + "<br><strong>Assigned Ward / Bed:</strong> " + data.ward + (data.room ? " - " + data.room : "") + "<br><strong>Admission Time:</strong> " + (data.time || "Not Set") + "<br><hr style='border:0; border-top:1px solid #cbd5e1; margin:10px 0;'><strong style='color:#0284c7;font-size:16px;'>Total Hospital Statement: ₱" + total.toFixed(2) + "</strong></div>";
     }
     document.getElementById("btnBack").style.visibility = step === 1 ? "hidden" : "visible";
     var next = document.getElementById("btnNext");
-    next.innerText = step === 4 ? "Admit & Save to SQL" : "Next Step →";
-    next.style.background = step === 4 ? "linear-gradient(135deg, #10b981 0%, #059669 100%)" : "linear-gradient(135deg, #0284c7 0%, #0d9488 100%)";
+    next.innerText = step === 4 ? "Confirm Admission & Save →" : "Next Step →";
+    next.style.background = step === 4 ? "#059669" : "#0284c7";
   }
 
   function move(dir) {
     if (step === 1) {
       data.name = document.getElementById("inName").value.trim();
+      data.bp = document.getElementById("inBP").value.trim();
+      data.temp = document.getElementById("inTemp").value.trim();
       data.hist = document.getElementById("inHist").value.trim();
       if (dir > 0 && !data.name) {
         var err = document.getElementById("errBox");
-        err.innerText = "✖ Please enter the Patient Full Name before moving to Step 2.";
+        err.innerText = "✖ Patient Full Name is required for hospital admission.";
         err.style.display = "block";
         return;
       }
     } else if (step === 2) {
       data.doc = document.getElementById("inDoc").value.trim();
+      data.ward = document.getElementById("inWard").value;
       data.room = document.getElementById("inRoom").value.trim();
       data.time = document.getElementById("inTime").value;
     } else if (step === 3) {
@@ -497,15 +546,12 @@
       data.r = Number(document.getElementById("inR").value) || 0;
     } else if (step === 4 && dir > 0) {
       if (!checkSubscription(SQL_DB.getRows().length)) return;
+      var combinedHist = (data.bp ? "[BP: " + data.bp + "] " : "") + (data.temp ? "[Temp: " + data.temp + "] " : "") + (data.hist || "None");
+      var combinedRoom = data.ward + (data.room ? " - " + data.room : "");
       SQL_DB.query("INSERT INTO patients", {
-        name: data.name,
-        hist: data.hist || "None",
-        doc: data.doc || "Unassigned",
-        room: data.room || "N/A",
-        time: data.time || "Not Set",
-        bill: data.c + data.l + data.m + data.r
+        name: data.name, hist: combinedHist, doc: data.doc || "Unassigned", room: combinedRoom, time: data.time || "Not Set", bill: data.c + data.l + data.m + data.r
       });
-      data = { name: "", hist: "", doc: "", room: "", time: "", c: 0, l: 0, m: 0, r: 0 };
+      data = { name: "", bp: "", temp: "", hist: "", doc: "", ward: "Emergency Room (ER)", room: "", time: "", c: 0, l: 0, m: 0, r: 0 };
       step = 1;
       render();
       openDB();
@@ -520,14 +566,14 @@
     var rows = "";
     for (var i = 0; i < recs.length; i++) {
       var x = recs[i];
-      rows += "<tr><td><b>#" + x.id + "</b></td><td><b>" + x.name + "</b></td><td>" + x.hist + "</td><td>" + x.doc + " (" + x.room + ")</td><td>" + x.time + "</td><td style='color:#0369a1;font-weight:bold;'>₱" + Number(x.bill).toFixed(2) + "</td><td><button type='button' class='btn' style='background:#ef4444;padding:5px 10px;font-size:12px;border-radius:6px;' onclick='delRec(" + x.id + ")'>Delete</button></td></tr>";
+      rows += "<tr><td><b>#H-" + x.id + "</b></td><td><b>" + x.name + "</b></td><td>" + x.hist + "</td><td>" + x.doc + "<br><small style='color:#0284c7;'>" + x.room + "</small></td><td>" + x.time + "</td><td style='color:#0369a1;font-weight:bold;'>₱" + Number(x.bill).toFixed(2) + "</td><td><button type='button' class='btn' style='background:#ef4444;padding:4px 9px;font-size:11.5px;' onclick='delRec(" + x.id + ")'>Discharge</button></td></tr>";
     }
-    document.getElementById("tb").innerHTML = rows || "<tr><td colspan='7' style='text-align:center;padding:24px;color:#64748b;'>No patient records saved yet.</td></tr>";
+    document.getElementById("tb").innerHTML = rows || "<tr><td colspan='7' style='text-align:center;padding:24px;color:#64748b;'>No admitted patients in registry.</td></tr>";
     document.getElementById("dbModal").style.display = "flex";
   }
 
   function delRec(id) {
-    if (!confirm("Delete patient record #" + id + " from SQL?")) return;
+    if (!confirm("Discharge & remove patient case #H-" + id + "?")) return;
     SQL_DB.query("DELETE FROM PATIENTS WHERE ID", { id: id });
     openDB();
   }
@@ -541,7 +587,7 @@
     }
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([sqlDump], { type: "application/sql" }));
-    a.download = "MediFlow_Hospital_Database.sql";
+    a.download = "MediFlow_HIS_Backup.sql";
     a.click();
   }
 
@@ -558,13 +604,8 @@
           imported.push({ id: Number(match[1]), name: match[2].replace(/''/g, "'"), hist: match[3].replace(/''/g, "'"), doc: match[4].replace(/''/g, "'"), room: match[5].replace(/''/g, "'"), time: match[6], bill: Number(match[7]) });
         }
       }
-      if (imported.length > 0) {
-        SQL_DB.saveRows(imported);
-        openDB();
-        alert("Imported " + imported.length + " SQL records successfully!");
-      } else {
-        alert("No valid INSERT INTO patients statements found.");
-      }
+      if (imported.length > 0) { SQL_DB.saveRows(imported); openDB(); alert("Imported " + imported.length + " hospital records!"); }
+      else { alert("No valid INSERT INTO patients statements found."); }
     };
     reader.readAsText(file);
   }
