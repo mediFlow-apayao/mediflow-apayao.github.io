@@ -9,13 +9,16 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { margin: 0; background: #eef6fa; color: #0f172a; display: flex; min-height: 100vh; width: 100%; }
+    body { margin: 0; background: #eef6fa; color: #0f172a; display: flex; min-height: 100vh; width: 100%; overflow-x: hidden; }
 
-    .sidebar { width: 250px; background: #0f2942; color: #f0f9ff; display: flex; flex-direction: column; justify-content: space-between; padding: 22px 16px; flex-shrink: 0; }
-    .brand { display: flex; align-items: center; gap: 11px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.12); }
-    .cross { width: 36px; height: 36px; background: #0284c7; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; color: #fff; }
+    /* Desktop & Mobile Slide-Out Sidebar */
+    .sidebar { width: 255px; background: #0f2942; color: #f0f9ff; display: flex; flex-direction: column; justify-content: space-between; padding: 22px 16px; flex-shrink: 0; transition: transform 0.28s ease; z-index: 1001; }
+    .brand { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .brand-left { display: flex; align-items: center; gap: 11px; }
+    .cross { width: 36px; height: 36px; background: #0284c7; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; color: #fff; flex-shrink: 0; }
     .brand h1 { margin: 0; font-size: 16px; font-weight: 700; color: #fff; }
     .brand span { font-size: 11px; color: #bae6fd; display: block; margin-top: 2px; }
+    .close-side { display: none; background: rgba(255,255,255,0.12); border: none; color: #fff; width: 30px; height: 30px; border-radius: 8px; font-size: 18px; cursor: pointer; }
 
     .menu-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #7dd3fc; margin: 20px 0 8px 6px; }
     .step { padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; color: #bae6fd; border-left: 3px solid transparent; margin-bottom: 4px; }
@@ -31,25 +34,32 @@
     .s-plan { background: #0284c7; border-color: #38bdf8; }
     .s-plan.pro { background: #059669; border-color: #10b981; cursor: default; }
 
+    /* Mobile Backdrop & Three-Dot Menu Button */
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 1000; }
+    .backdrop.show { display: block; }
+    .dots-btn { display: none; background: #e0f2fe; color: #0f2942; border: 1px solid #bae6fd; width: 38px; height: 38px; border-radius: 9px; font-size: 20px; font-weight: 800; cursor: pointer; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    /* Main Area */
     .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-    .topbar { background: #ffffff; border-bottom: 1px solid #cfe3ee; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .topbar { background: #ffffff; border-bottom: 1px solid #cfe3ee; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .top-left { display: flex; align-items: center; gap: 10px; }
     .status-wrap { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: #0369a1; }
-    .dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; }
-    .hosp-loc { font-size: 12.5px; font-weight: 700; color: #0f2942; background: #e0f2fe; padding: 5px 12px; border-radius: 6px; }
+    .dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; flex-shrink: 0; }
+    .hosp-loc { font-size: 12px; font-weight: 700; color: #0f2942; background: #e0f2fe; padding: 5px 11px; border-radius: 6px; white-space: nowrap; }
 
     .workspace { flex: 1; display: grid; grid-template-columns: 1fr 290px; gap: 22px; padding: 24px 28px; align-items: start; }
 
     .card { background: #fff; border: 1px solid #cfe3ee; border-radius: 12px; padding: 24px 28px; box-shadow: 0 4px 16px rgba(15, 41, 66, 0.05); }
-    .card-hdr { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid #e2eff6; margin-bottom: 18px; }
+    .card-hdr { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid #e2eff6; margin-bottom: 18px; }
     .card-hdr h2 { margin: 0; font-size: 17px; font-weight: 700; color: #0f172a; }
     .tag { background: #e0f2fe; color: #0369a1; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
 
     label { display: block; margin: 12px 0 5px; font-size: 12.5px; font-weight: 600; color: #1e3a5f; }
-    input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; font-size: 13.5px; color: #0f172a; }
+    input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; font-size: 14px; color: #0f172a; }
     input:focus, textarea:focus, select:focus { outline: none; background: #fff; border-color: #0284c7; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-    .nav { display: flex; justify-content: space-between; margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2eff6; }
+    .nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2eff6; }
     .btn { padding: 10px 18px; border: none; border-radius: 8px; color: #fff; font-weight: 600; cursor: pointer; font-size: 13px; }
     .err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; margin-bottom: 12px; display: none; }
     .review { background: #f0f9ff; border: 1px solid #bae6fd; padding: 16px; border-radius: 10px; line-height: 1.8; font-size: 13.5px; }
@@ -60,29 +70,41 @@
     .unit-item strong { display: block; color: #0369a1; font-size: 12.5px; }
     .unit-item span { color: #64748b; font-size: 11.5px; }
 
-    .modal { display: none; position: fixed; inset: 0; background: rgba(15, 41, 66, 0.6); z-index: 999; justify-content: center; align-items: center; }
-    .mbox { background: #fff; padding: 24px; border-radius: 14px; width: 94%; max-width: 920px; max-height: 85vh; overflow-y: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 14px; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15, 41, 66, 0.6); z-index: 1050; justify-content: center; align-items: center; }
+    .mbox { background: #fff; padding: 20px; border-radius: 14px; width: 95%; max-width: 920px; max-height: 85vh; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 14px; min-width: 600px; }
     th { background: #f0f9ff; color: #0369a1; font-weight: 600; padding: 10px; border-bottom: 1px solid #bae6fd; text-align: left; }
     td { padding: 10px; border-bottom: 1px solid #e2eff6; }
 
+    /* Mobile Responsive Rules */
     @media (max-width: 900px) {
-      body { flex-direction: column; }
-      .sidebar { width: 100%; }
-      .workspace, .grid-2 { grid-template-columns: 1fr; }
+      .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 270px; transform: translateX(-100%); box-shadow: 4px 0 24px rgba(0,0,0,0.3); }
+      .sidebar.open { transform: translateX(0); }
+      .close-side { display: block; }
+      .dots-btn { display: flex; }
+      .topbar { padding: 10px 14px; }
+      .status-text { display: none; }
+      .workspace { grid-template-columns: 1fr; padding: 14px; gap: 14px; }
+      .card { padding: 18px 16px; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <aside class="sidebar">
+  <div id="menuBackdrop" class="backdrop" onclick="toggleMenu(false)"></div>
+
+  <aside id="sideDrawer" class="sidebar">
     <div>
       <div class="brand">
-        <div class="cross">+</div>
-        <div>
-          <h1>MediFlow HMS</h1>
-          <span>Patient Intake</span>
+        <div class="brand-left">
+          <div class="cross">+</div>
+          <div>
+            <h1>MediFlow HMS</h1>
+            <span>Patient Intake</span>
+          </div>
         </div>
+        <button type="button" class="close-side" onclick="toggleMenu(false)">&times;</button>
       </div>
 
       <div class="menu-lbl">Admission Steps</div>
@@ -101,14 +123,17 @@
     </div>
 
     <div class="side-btns">
-      <button type="button" id="planBadge" class="s-btn s-plan" onclick="openPaywall()">Free Trial (0/20)</button>
-      <button type="button" class="s-btn" onclick="openDB()">View SQL Database (<span id="cnt">0</span>)</button>
+      <button type="button" id="planBadge" class="s-btn s-plan" onclick="toggleMenu(false); openPaywall()">Free Trial (0/20)</button>
+      <button type="button" class="s-btn" onclick="toggleMenu(false); openDB()">View SQL Database (<span id="cnt">0</span>)</button>
     </div>
   </aside>
 
   <div class="main">
     <header class="topbar">
-      <div class="status-wrap"><span class="dot"></span>System Status: SQL Database Ready!</div>
+      <div class="top-left">
+        <button type="button" class="dots-btn" onclick="toggleMenu(true)" title="Open Admission Steps">&#8942;</button>
+        <div class="status-wrap"><span class="dot"></span><span>SQL Database Ready!</span><span class="status-text"> — System Active</span></div>
+      </div>
       <div class="hosp-loc">Flora, Apayao HMS</div>
     </header>
 
@@ -165,7 +190,7 @@
     </div>
   </div>
 
-  <div id="subscriptionModal" style="display:none; position:fixed; inset:0; background:rgba(15,41,66,0.65); align-items:center; justify-content:center; z-index:9999;">
+  <div id="subscriptionModal" style="display:none; position:fixed; inset:0; background:rgba(15,41,66,0.65); align-items:center; justify-content:center; z-index:1100;">
     <div style="background:#ffffff; border-radius:14px; padding:24px; width:92%; max-width:410px; box-shadow:0 20px 25px -5px rgba(0,0,0,0.2); position:relative; text-align:center;">
       <button type="button" onclick="document.getElementById('subscriptionModal').style.display='none'" style="position:absolute; top:12px; right:14px; background:none; border:none; font-size:20px; color:#94a3b8; cursor:pointer;">&times;</button>
       <span style="display:inline-block; background:#e0f2fe; color:#0369a1; font-size:10.5px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px;">SUBSCRIPTION REQUIRED</span>
@@ -201,6 +226,12 @@
   var step=1,FREE_LIMIT=20,selectedMonths=1,selectedPrice=500;
   var data={name:"",ageSex:"",hist:"",doc:"",ward:"Outpatient Dept (OPD)",room:"",time:"",c:0,l:0,m:0,r:0,ph:0};
 
+  function toggleMenu(open){
+    var d=document.getElementById("sideDrawer"),b=document.getElementById("menuBackdrop");
+    if(open){d.classList.add("open");b.classList.add("show")}
+    else{d.classList.remove("open");b.classList.remove("show")}
+  }
+
   function selectPlan(m,p){
     selectedMonths=m;selectedPrice=p;
     document.getElementById('plan1Btn').style.borderColor=m===1?'#0284c7':'#e2e8f0';
@@ -227,7 +258,7 @@
     document.getElementById("sideCount").innerText=c+" patient"+(c===1?"":"s")+" saved in SQL";
     var b=document.getElementById("planBadge");
     if(isProUser()){b.innerText="Pro Plan ("+getRemainingDays()+"d left)";b.className="s-btn s-plan pro";b.onclick=null}
-    else{b.innerText="Free Trial ("+c+"/"+FREE_LIMIT+")";b.className="s-btn s-plan";b.onclick=openPaywall}
+    else{b.innerText="Free Trial ("+c+"/"+FREE_LIMIT+")";b.className="s-btn s-plan";b.onclick=function(){toggleMenu(false);openPaywall()}}
   }
   function openPaywall(){if(!isProUser()){document.getElementById("gcashBox").style.display="none";document.getElementById("showGcashBtn").style.display="block";document.getElementById("subscriptionModal").style.display="flex"}}
   function checkSubscription(c){if(!isProUser()&&c>=FREE_LIMIT){openPaywall();return false}return true}
